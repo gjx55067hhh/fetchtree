@@ -1,0 +1,235 @@
+# Red phase for re-audit fixes (FetchTree 0.1.0 @ 4b13992)
+# date: 2026-12-23 23:30:29 CST
+# command: cargo test --locked
+# only tests/reaudit_fixes.rs added; implementation unchanged
+   Compiling fetchtree v0.1.0 (.)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.04s
+     Running unittests src/lib.rs (target/debug/deps/fetchtree-66e05c84085beaa2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/fetchtree-79013ff18950c1d4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (target/debug/deps/acceptance-b54046d92c327f3e)
+
+running 7 tests
+test http_200_with_empty_body_is_not_success ... ok
+test complete_200_is_accepted ... ok
+test live_state_from_snippet_or_cache_fails ... ok
+test second_same_method_failure_requires_route_switch ... ok
+test missing_or_empty_fields_and_lost_qualifiers_fail ... ok
+test error_statuses_are_classified ... ok
+test login_page_and_captcha_and_refusal_are_classified ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adversarial.rs (target/debug/deps/adversarial-f70cc693a3c82564)
+
+running 16 tests
+test gate_bad_ledger_in_override_library_fails ... ok
+test gate_cannot_be_satisfied_by_recipe_text_in_later_section_only ... ok
+test gate_zero_width_and_fullwidth_tricks_do_not_pass_as_verbatim ... ok
+test captcha_always_stops_even_with_hostile_combinations ... ok
+test gate_missing_file_and_bad_dirs ... ok
+test accept_rejects_malformed_and_unknown_fields ... ok
+test ledger_edges ... ok
+test huge_pages_and_numeric_edges ... ok
+test hostile_urls_do_not_panic_or_misroute ... ok
+test subdomain_of_x_is_not_x_unless_listed ... ok
+test recipes_commands_and_stdin_independence ... ok
+test demo_outputs_are_consistent ... ok
+test dashboard_bad_output_path_errors ... ok
+test dashboard_escapes_html_from_override_libraries ... ok
+test health_detects_drift_between_platform_and_recipe_sources ... ok
+test health_probe_timeout_and_core_marking ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.15s
+
+     Running tests/audit_fixes.rs (target/debug/deps/audit_fixes-5eccc693af0372b0)
+
+running 20 tests
+test demo_output_pointers_resolve ... ok
+test embedded_workbench_page_has_closed_script_and_no_external_assets ... ok
+test every_decision_recipe_pointer_resolves_to_a_shipped_heading ... ok
+test obfuscated_login_and_refusal_markers_are_detected ... ok
+test misspelled_need_is_rejected ... ok
+test gate_cli_uppercase_alias_exits_2 ... ok
+test gate_aliases_are_case_insensitive ... ok
+test loaded_dir_matching_is_case_insensitive ... ok
+test live_state_source_kind_is_normalised_and_validated ... ok
+test serve_rejects_bad_bind_addresses_and_busy_ports ... ok
+test obfuscated_captcha_markers_are_detected ... ok
+test zero_width_inside_required_field_value_is_empty ... ok
+test zero_width_only_body_is_empty ... ok
+test workbench_rejects_malformed_http_requests ... ok
+test serve_refuses_non_loopback_bind ... ok
+test invalid_utf8_arguments_exit_1_without_panic ... ok
+test workbench_handles_concurrent_requests_and_oversize_bodies ... ok
+test workbench_serves_interactive_offline_ui ... ok
+test router_serves_page_meta_and_apis ... ok
+test workbench_api_matches_library_results ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/cli.rs (target/debug/deps/cli-2f816a7a4c6cb143)
+
+running 8 tests
+test version_and_help ... ok
+test self_test_passes ... ok
+test signal_and_unknown_signal ... ok
+test decide_json_and_flags ... ok
+test decide_invalid_input_exits_1 ... ok
+test recipes_list_show_match ... ok
+test dashboard_and_demo_generate_offline_files ... ok
+test health_json_and_exit_codes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/decision.rs (target/debug/deps/decision-1916a251ae544e2f)
+
+running 12 tests
+test api_covers_defaults_to_has_api_when_absent ... ok
+test captcha_beats_everything_including_api_and_own_account ... ok
+test fallbacks_have_no_duplicates_and_are_verified ... ok
+test invalid_inputs_are_rejected ... ok
+test own_x_account_forbids_official_api_quota_spend ... ok
+test pages_boundary_20_is_not_site_crawl_21_is ... ok
+test platform_a_popup_attaches_recipe_and_stop_condition ... ok
+test platform_is_reported_from_host_without_changing_route ... ok
+test requires_login_is_accepted_and_preserved_as_source_quirk ... ok
+test source_self_test_cases_reproduce_primary_channel ... ok
+test x_hosts_all_route_to_mirror_for_public_content ... ok
+test unverified_channel_never_primary_and_tabstack_is_unverified ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/health.rs (target/debug/deps/health-ec94b50fc6b601b6)
+
+running 4 tests
+test missing_override_library_fails_health ... ok
+test builtin_health_is_green_offline_and_has_no_fail ... ok
+test probe_success_is_pass ... ok
+test optional_probe_failure_is_warn_core_probe_failure_is_fail ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/platforms.rs (target/debug/deps/platforms-4153ff94a8ffc184)
+
+running 3 tests
+test statuses_follow_source_evidence ... ok
+test carry_lines_match_single_source_recipe_files ... ok
+test seven_platforms_parse_and_have_status_and_carry_lines ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/reaudit_fixes.rs (target/debug/deps/reaudit_fixes-f9d1b8813e58c301)
+
+running 14 tests
+test acceptance_decodes_html_entities_before_matching ... FAILED
+test acceptance_detects_additional_challenge_and_login_phrases ... FAILED
+test api_covers_cli_json_default_is_documented ... FAILED
+test acceptance_detects_letter_spaced_captcha ... FAILED
+test docs_state_parity_qualification_next_to_chart ... FAILED
+test acceptance_drops_more_invisible_characters ... FAILED
+test acceptance_normalisation_keeps_ordinary_pages_accepted ... ok
+test acceptance_folds_cyrillic_homoglyphs ... FAILED
+test gate_treats_ideographic_full_stop_as_dot_in_aliases ... FAILED
+test parity_chart_generator_states_citation_stripping_qualification ... FAILED
+test serve_accepts_only_loopback_host_headers ... FAILED
+test serve_favicon_returns_204 ... FAILED
+test committed_demo_output_matches_binary_output ... FAILED
+test demo_generation_is_deterministic ... ok
+
+failures:
+
+---- acceptance_decodes_html_entities_before_matching stdout ----
+
+thread 'acceptance_decodes_html_entities_before_matching' panicked at tests/reaudit_fixes.rs:311:9:
+entity-obfuscated marker accepted: c&#97;ptcha required
+
+---- acceptance_detects_additional_challenge_and_login_phrases stdout ----
+
+thread 'acceptance_detects_additional_challenge_and_login_phrases' panicked at tests/reaudit_fixes.rs:348:9:
+challenge page accepted: Press & Hold to confirm you are a human
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- api_covers_cli_json_default_is_documented stdout ----
+
+thread 'api_covers_cli_json_default_is_documented' panicked at tests/reaudit_fixes.rs:377:9:
+README.md does not document the CLI --json api_covers default
+
+---- acceptance_detects_letter_spaced_captcha stdout ----
+
+thread 'acceptance_detects_letter_spaced_captcha' panicked at tests/reaudit_fixes.rs:335:9:
+spaced captcha accepted: c a p t c h a
+
+---- docs_state_parity_qualification_next_to_chart stdout ----
+
+thread 'docs_state_parity_qualification_next_to_chart' panicked at tests/reaudit_fixes.rs:128:9:
+README.md: qualification (11,136 stripped citation lines) missing next to chart-parity.png
+
+---- acceptance_drops_more_invisible_characters stdout ----
+
+thread 'acceptance_drops_more_invisible_characters' panicked at tests/reaudit_fixes.rs:286:9:
+blank body of U+2065 accepted
+
+---- acceptance_folds_cyrillic_homoglyphs stdout ----
+
+thread 'acceptance_folds_cyrillic_homoglyphs' panicked at tests/reaudit_fixes.rs:323:9:
+homoglyph captcha accepted: сaptcha
+
+---- gate_treats_ideographic_full_stop_as_dot_in_aliases stdout ----
+
+thread 'gate_treats_ideographic_full_stop_as_dot_in_aliases' panicked at tests/reaudit_fixes.rs:254:9:
+# 任务书
+## 目标
+抓取 X。com 上的公开帖子
+
+
+---- parity_chart_generator_states_citation_stripping_qualification stdout ----
+
+thread 'parity_chart_generator_states_citation_stripping_qualification' panicked at tests/reaudit_fixes.rs:102:5:
+chart must label the decision bar as routing mismatches
+
+---- serve_accepts_only_loopback_host_headers stdout ----
+
+thread 'serve_accepts_only_loopback_host_headers' panicked at tests/reaudit_fixes.rs:213:9:
+host evil.example should be rejected, got 200
+
+---- serve_favicon_returns_204 stdout ----
+
+thread 'serve_favicon_returns_204' panicked at tests/reaudit_fixes.rs:242:5:
+assertion `left == right` failed
+  left: 404
+ right: 204
+
+---- committed_demo_output_matches_binary_output stdout ----
+
+thread 'committed_demo_output_matches_binary_output' panicked at tests/reaudit_fixes.rs:92:5:
+docs/demo-output is stale; regenerate with `fetchtree demo --out docs/demo-output`: ["dashboard/health.json: content differs", "dashboard/index.html: content differs"]
+
+
+failures:
+    acceptance_decodes_html_entities_before_matching
+    acceptance_detects_additional_challenge_and_login_phrases
+    acceptance_detects_letter_spaced_captcha
+    acceptance_drops_more_invisible_characters
+    acceptance_folds_cyrillic_homoglyphs
+    api_covers_cli_json_default_is_documented
+    committed_demo_output_matches_binary_output
+    docs_state_parity_qualification_next_to_chart
+    gate_treats_ideographic_full_stop_as_dot_in_aliases
+    parity_chart_generator_states_citation_stripping_qualification
+    serve_accepts_only_loopback_host_headers
+    serve_favicon_returns_204
+
+test result: FAILED. 2 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `--test reaudit_fixes`
+exit=101

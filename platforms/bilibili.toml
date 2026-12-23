@@ -1,0 +1,58 @@
+site = "bilibili"
+display_name = "Bilibili / B站"
+aliases = ["B站", "bilibili.com"]
+host_suffixes = ["bilibili.com"]
+status = "unverified"
+status_note = "源记录：本机出口被 B站风控面拦截，yt-dlp 412、API 返回 HTML 风控页、moli 超时，三路皆败。"
+
+channel_order = [
+  "公开视频元数据/字幕/下载：yt-dlp（源记录版本 2026.11.23）。",
+  "公开 API 端点：api.bilibili.com/x/web-interface/view?bvid=<BV号> 等，守限速带 UA。",
+  "需登录内容（大会员/收藏/稍后看）：已登录浏览器本人账号。",
+  "JS 渲染读页：moli/firecrawl（见实测，B站页 moli 超时）。",
+]
+
+commands = [
+  "元数据不下载：yt-dlp --no-download --print \"%(id)s %(title)s %(duration)s\" <URL>",
+  "字幕：yt-dlp --write-subs --write-auto-subs --sub-langs \"zh.*,en.*\" --skip-download <URL>",
+  "分P：URL 带 ?p=N 或 --playlist-items N；限速：--sleep-requests 2 --limit-rate 2M",
+]
+
+compliance = ["公开内容限速抓；大会员内容只本人账号正常观看范围，不破解付费。"]
+
+carry_lines = ["B站公开走yt-dlp/公开API限速，需登录走已登录浏览器，412降速换路不硬刷。"]
+
+[[observations]]
+date = "2026-12-22"
+result = "failed"
+detail = "yt-dlp 抓 BV1GJ411x7h7：HTTP 412 Precondition Failed（风控拦截，非视频不存在）。"
+
+[[observations]]
+date = "2026-12-22"
+result = "failed"
+detail = "curl 直连 api.bilibili.com view 端点：返回 HTML 风控页而非 JSON（出口 IP 信誉/指纹被判）。"
+
+[[observations]]
+date = "2026-12-22"
+result = "failed"
+detail = "moli fetch 视频页：fetch readiness 25s 超时。判读：本机出口当前被 B站风控面拦截，三路皆败是环境信号不是配方错；换已登录浏览器（真实指纹+登录态）或另一出口重试，不硬刷接口、不伪造指纹绕风控。"
+
+[[rejections]]
+signal = "412"
+verdict = "风控预条件失败"
+next = "降速→已登录浏览器→换出口，不硬刷"
+
+[[rejections]]
+signal = "API 返回 HTML"
+verdict = "风控页"
+next = "同上"
+
+[[rejections]]
+signal = "-404/稿件不存在"
+verdict = "真不存在/已删"
+next = "停，回报"
+
+[[rejections]]
+signal = "大会员专享"
+verdict = "权限墙"
+next = "本人账号浏览器，无会员不绕"

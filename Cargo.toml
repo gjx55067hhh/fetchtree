@@ -1,0 +1,21 @@
+[package]
+name = "fetchtree"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Data-acquisition decision tree, declarative platform recipe library, recipe carry gate and offline health dashboard"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["decision-tree", "recipes", "data-acquisition", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

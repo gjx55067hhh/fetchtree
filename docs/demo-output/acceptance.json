@@ -1,0 +1,62 @@
+[
+  {
+    "acceptance": {
+      "accepted": true,
+      "failures": [],
+      "rule": "抓取结果须回读核验（正文非空/字段齐/限定词不丢）才算成，HTTP 200 不算成"
+    },
+    "sample": "complete"
+  },
+  {
+    "acceptance": {
+      "accepted": false,
+      "failures": [
+        {
+          "class": "empty_shell",
+          "detail": "正文为空（或仅含空白/零宽字符）：HTTP 200 不算成"
+        }
+      ],
+      "rule": "抓取结果须回读核验（正文非空/字段齐/限定词不丢）才算成，HTTP 200 不算成"
+    },
+    "sample": "empty_200"
+  },
+  {
+    "acceptance": {
+      "accepted": false,
+      "failures": [
+        {
+          "class": "captcha",
+          "detail": "正文含验证码/人机验证特征：站点意志，停表交人工/正门"
+        }
+      ],
+      "rule": "抓取结果须回读核验（正文非空/字段齐/限定词不丢）才算成，HTTP 200 不算成"
+    },
+    "sample": "captcha_200"
+  },
+  {
+    "acceptance": {
+      "accepted": false,
+      "failures": [
+        {
+          "class": "explicit_refusal",
+          "detail": "站点明示拒绝自动化访问"
+        }
+      ],
+      "rule": "抓取结果须回读核验（正文非空/字段齐/限定词不丢）才算成，HTTP 200 不算成"
+    },
+    "sample": "explicit_refusal"
+  },
+  {
+    "acceptance": {
+      "accepted": false,
+      "failures": [
+        {
+          "class": "stale_live_state",
+          "detail": "实时状态来自 cache：搜索摘要/缓存页不建立当前价、库存、账号状态"
+        }
+      ],
+      "rule": "抓取结果须回读核验（正文非空/字段齐/限定词不丢）才算成，HTTP 200 不算成"
+    },
+    "sample": "live_state_from_cache"
+  }
+]

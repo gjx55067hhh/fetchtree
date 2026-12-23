@@ -1,0 +1,53 @@
+site = "wechat"
+display_name = "WeChat / 微信公众号"
+aliases = ["微信公众号", "mp.weixin"]
+host_suffixes = ["mp.weixin.qq.com"]
+status = "verified"
+status_note = "源记录：公众号公开文章 curl_cffi 直读 200 并抽取正文成功（2026-12-22）；视频号/小程序/私域无抓取通道，边界关闭。"
+
+channel_order = [
+  "公众号公开文章链接：browser.open/firecrawl/moli 直读（反爬中，失败换已登录浏览器）。",
+  "视频号：无公开抓取通道，人工/已登录环境可见范围，标未验。",
+  "小程序/私域：无通道，只本人账号正常可见，不逆向协议。",
+]
+
+commands = []
+
+compliance = ["不盗号、不批量抓私域、不绕付费、不逆向小程序协议。"]
+
+carry_lines = ["微信公众号公开链接直读失败换浏览器，视频号/私域无抓取通道只人工可见范围。"]
+
+notes = [
+  "通道定版：公开文章 curl_cffi 直读抽 #js_content，失败换 moli/已登录浏览器；视频号/私域仍无通道。",
+  "状态定版（2026-12-23）：视频号/小程序/私域唯一路径=已登录浏览器/人工本人可见范围，不逆向协议、不绕付费。",
+]
+
+[[observations]]
+date = "2026-12-22"
+result = "reachable_only"
+detail = "curl -I mp.weixin.qq.com：HTTP 200（域名可达性通；文章页具体反爬须逐链接实测，本轮无样本文章未验，不标文章直读可用）。"
+
+[[observations]]
+date = "2026-12-22"
+result = "ok"
+detail = "公众号公开文章 curl_cffi impersonate=chrome 直读 200，#js_content 正文 7578 字、标题/作者（#activity-name/#js_name）提取通，无验证墙。"
+
+[[rejections]]
+signal = "文章页环境异常/验证"
+verdict = "微信反爬"
+next = "换已登录浏览器"
+
+[[rejections]]
+signal = "文章已删/违规下架"
+verdict = "真不存在"
+next = "停，回报"
+
+[[rejections]]
+signal = "视频号无通道"
+verdict = "平台封闭"
+next = "人工可见范围，不逆向"
+
+[[rejections]]
+signal = "付费阅读墙"
+verdict = "付费墙"
+next = "不绕付费"

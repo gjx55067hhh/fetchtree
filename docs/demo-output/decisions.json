@@ -1,0 +1,221 @@
+[
+  {
+    "decision": {
+      "channel_desc": "X 公开内容走 FxEmbed 免 key 镜像（x-post-reader 技能）；禁直抓 x.com",
+      "fallbacks": [
+        "live_browser"
+      ],
+      "forbidden": [
+        "禁直抓 x.com（JS 壳+登录墙，plain HTTP 取不到）",
+        "公开内容不用官方 API 耗额度"
+      ],
+      "host": "x.com",
+      "need": "single_page",
+      "platform": "x",
+      "primary": "mirror_api_fxembed",
+      "rationale": [
+        "X 公开帖/串/时间线走 x-post-reader（FxEmbed 免 key）"
+      ],
+      "recipes": [
+        "recipes/x.md#x-公开内容-fxembed"
+      ],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成"
+      ]
+    },
+    "scenario": "X public post"
+  },
+  {
+    "decision": {
+      "channel_desc": "用户已登录浏览器任务（由调度方委派；执行者不自行打开）",
+      "fallbacks": [
+        "official_api_connector"
+      ],
+      "forbidden": [
+        "本人 X 喜欢/收藏不用官方 API 命令行耗额度"
+      ],
+      "host": "x.com",
+      "need": "own_account",
+      "platform": "x",
+      "primary": "live_browser",
+      "rationale": [
+        "本人 X 数据走已登录浏览器/免费技能通道"
+      ],
+      "recipes": [
+        "recipes/x.md#x-本人账号"
+      ],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成"
+      ]
+    },
+    "scenario": "Own X likes"
+  },
+  {
+    "decision": {
+      "channel_desc": "停手交人工：登录墙/验证码/高风险确认是站点意志，试一次即停回报",
+      "fallbacks": [
+        "official_api_connector"
+      ],
+      "forbidden": [
+        "不许用打码/绕验证服务硬闯",
+        "不许换 IP/指纹反复重试"
+      ],
+      "host": null,
+      "need": "single_page",
+      "platform": null,
+      "primary": "human_takeover_stop",
+      "rationale": [
+        "已遇验证码：停手交人工或走正门 API，不烧信誉账"
+      ],
+      "recipes": [],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成"
+      ]
+    },
+    "scenario": "Captcha encountered"
+  },
+  {
+    "decision": {
+      "channel_desc": "本地 firecrawl-local 二进制 scrape/crawl/map（源记录：整站 crawl 实测通）",
+      "fallbacks": [
+        "firecrawl_keyless",
+        "http_direct",
+        "live_browser"
+      ],
+      "forbidden": [],
+      "host": null,
+      "need": "site_crawl",
+      "platform": null,
+      "primary": "firecrawl_local",
+      "rationale": [
+        "多页（pages=200）整站爬取走本地 firecrawl-local，不依赖注册额度"
+      ],
+      "recipes": [
+        "docs/general-recipes.md#整站爬取-firecrawl-local"
+      ],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成",
+        "限速+退避+断点续爬；守 robots 与站点条款",
+        "页数/深度设上限，超限先报再扩"
+      ]
+    },
+    "scenario": "Site crawl, 200 pages"
+  },
+  {
+    "decision": {
+      "channel_desc": "moli 无头浏览器：JS 渲染主通道，fetch markdown/eval 实测通，峰值内存约71MB",
+      "fallbacks": [
+        "firecrawl_keyless",
+        "firecrawl_local",
+        "live_browser"
+      ],
+      "forbidden": [],
+      "host": null,
+      "need": "single_page",
+      "platform": null,
+      "primary": "moli",
+      "rationale": [
+        "JS 渲染页走 moli 本地无头浏览器（实测通、峰值约71MB、无额度依赖）；失败换 Firecrawl"
+      ],
+      "recipes": [],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成"
+      ]
+    },
+    "scenario": "JS single page"
+  },
+  {
+    "decision": {
+      "channel_desc": "用户已登录浏览器任务（由调度方委派；执行者不自行打开）",
+      "fallbacks": [
+        "official_api_connector",
+        "firecrawl_keyless"
+      ],
+      "forbidden": [
+        "搜索摘要/缓存页不建立实时价、库存、账号状态"
+      ],
+      "host": null,
+      "need": "live_state",
+      "platform": null,
+      "primary": "live_browser",
+      "rationale": [
+        "实时状态只认活页/连接器当场读数"
+      ],
+      "recipes": [],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成"
+      ]
+    },
+    "scenario": "Live price"
+  },
+  {
+    "decision": {
+      "channel_desc": "官方 API / 已连接连接器（接口层四问全过才直调，留 UI 降级路）",
+      "fallbacks": [
+        "firecrawl_local",
+        "browser_search_open",
+        "live_browser"
+      ],
+      "forbidden": [],
+      "host": null,
+      "need": "structured",
+      "platform": null,
+      "primary": "official_api_connector",
+      "rationale": [
+        "接口层四问须逐项核：覆盖/同源/权限/寿命；契约事件（限流/日落/改价）触发降级",
+        "有官方 API/连接器且覆盖需求，接口层先行"
+      ],
+      "recipes": [],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成"
+      ]
+    },
+    "scenario": "Structured + covered API"
+  },
+  {
+    "decision": {
+      "channel_desc": "browser.search 发现 + browser.open 取正文（文本抓取，不开用户浏览器）",
+      "fallbacks": [
+        "http_direct",
+        "firecrawl_keyless"
+      ],
+      "forbidden": [],
+      "host": null,
+      "need": "single_page",
+      "platform": null,
+      "primary": "browser_search_open",
+      "rationale": [
+        "单页静态正文先 browser.open 文本抓取，失败再直连/Firecrawl"
+      ],
+      "recipes": [],
+      "stop_conditions": [
+        "遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）",
+        "不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复",
+        "同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试",
+        "抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成"
+      ]
+    },
+    "scenario": "Static single page"
+  }
+]

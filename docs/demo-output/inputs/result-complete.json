@@ -1,0 +1,13 @@
+{
+  "body": "Widget 价格 USD 12.00 有货",
+  "fields": {
+    "price": "12.00"
+  },
+  "qualifiers": [
+    "USD"
+  ],
+  "required_fields": [
+    "price"
+  ],
+  "status": 200
+}

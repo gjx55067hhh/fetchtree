@@ -1,0 +1,26 @@
+{
+ "decision_cases": 57600,
+ "decision_mismatches_including_text": 0,
+ "routing_mismatches": 0,
+ "rejection_signals": 13,
+ "rejection_field_mismatches": 2,
+ "mismatch_fields": {},
+ "source_policy_citation_lines_stripped": 11136,
+ "text_note": "forbidden text is compared after stripping the source policy-source citation that the public build removes (documented deviation); without stripping, the committed 9f6ec07 script reported 11136 mismatches, all in forbidden",
+ "rejection_details": [
+  {
+   "signal": "api_auth",
+   "field": "verdict",
+   "py": "API key失效/权限不足/契约变更，查quota-registry-internal-term换弹",
+   "rs": "API key失效/权限不足/契约变更，查额度登记换可用 key"
+  },
+  {
+   "signal": "api_quota",
+   "field": "verdict",
+   "py": "API配额耗尽/契约限流，quota-registry-internal-term先过期优先换下一家",
+   "rs": "API配额耗尽/契约限流，额度登记先过期优先换下一家"
+  }
+ ],
+ "rejection_note": "verdict wording differs only by neutralizing an internal inventory name (quota-registry-internal-term -> 额度登记); next/permission/forbidden compared",
+ "examples": []
+}

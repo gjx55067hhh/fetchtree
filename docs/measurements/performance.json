@@ -1,0 +1,63 @@
+{
+ "binary": "target/release/fetchtree",
+ "decide_latency_per_scenario_ms": [
+  {
+   "runs": 50,
+   "median_ms": 0.599,
+   "p95_ms": 0.746,
+   "min_ms": 0.541
+  },
+  {
+   "runs": 50,
+   "median_ms": 0.568,
+   "p95_ms": 0.752,
+   "min_ms": 0.525
+  },
+  {
+   "runs": 50,
+   "median_ms": 0.661,
+   "p95_ms": 0.811,
+   "min_ms": 0.535
+  },
+  {
+   "runs": 50,
+   "median_ms": 0.689,
+   "p95_ms": 0.922,
+   "min_ms": 0.52
+  },
+  {
+   "runs": 50,
+   "median_ms": 0.649,
+   "p95_ms": 0.934,
+   "min_ms": 0.552
+  },
+  {
+   "runs": 50,
+   "median_ms": 0.637,
+   "p95_ms": 0.816,
+   "min_ms": 0.536
+  }
+ ],
+ "decide_cli_calls": 300,
+ "decide_cli_elapsed_s": 0.191,
+ "decide_cli_calls_per_s": 1567.6,
+ "health": {
+  "runs": 30,
+  "median_ms": 1.098,
+  "p95_ms": 1.52,
+  "min_ms": 1.032
+ },
+ "gate_self": {
+  "runs": 30,
+  "median_ms": 0.719,
+  "p95_ms": 0.888,
+  "min_ms": 0.599
+ },
+ "dashboard": {
+  "runs": 20,
+  "median_ms": 1.667,
+  "p95_ms": 1.978,
+  "min_ms": 1.486
+ },
+ "note": "Wall-clock per CLI invocation, includes process startup; measured on the build box."
+}

@@ -1,0 +1,53 @@
+site = "amazon"
+display_name = "Amazon / 亚马逊"
+aliases = ["亚马逊", "amazon."]
+host_suffixes = ["amazon.com"]
+status = "unverified"
+status_note = "源记录：moli 被 Amazon 明示拒绝；firecrawl 对 Amazon 公开页仍须逐次验证是否同拒，未记录 Amazon 站实测成功。"
+
+channel_order = [
+  "公开商品页：firecrawl-local/Keyless scrape 直读，价格/库存回读页面核（搜索摘要不作数）。",
+  "渲染读页：moli（见实测，当前被 Amazon 明确拒绝 AI agent）。",
+  "卖家数据：SP-API 官方接口（草稿态，无卖家授权未测），不爬后台。",
+  "验证码/机器人页：换已登录浏览器人工，不绕验证码。",
+]
+
+commands = [
+  "firecrawl-local scrape <URL>（子命令 scrape/crawl/map/search/serve/mcp，--browser auto|never|always）",
+  "整站：firecrawl-local crawl <起始URL>；站点地图：firecrawl-local map <URL>",
+  "Keyless 云：Firecrawl v2 无 key 低限速（实测证据在位）。",
+]
+
+compliance = ["尊重站点 Conditions of Use 明示拒绝；卖家数据只走官方 API 授权范围。"]
+
+carry_lines = ["亚马逊公开页firecrawl直读回读核价，验证码换浏览器不绕，卖家数据走SP-API不爬后台。"]
+
+[[observations]]
+date = "2026-12-22"
+result = "refused"
+detail = "moli fetch amazon.com 商品页：返回 Amazon 明确拒绝页「Continued access by an unauthorized AI agent violates Amazon's Conditions of Use」。判读：Amazon 对 AI agent 抓取明示拒绝，moli 通道对此站停用，不换指纹绕；公开页走 firecrawl 回读核价仍须逐次验是否同拒，拒则浏览器人工。"
+
+[[observations]]
+date = "2026-12-22"
+result = "ok_other_site"
+detail = "firecrawl-local --help rc0，整站 crawl 实测通（非 Amazon 站）。"
+
+[[rejections]]
+signal = "AI agent 拒绝页"
+verdict = "站点明示拒绝自动化"
+next = "停该通道，浏览器人工"
+
+[[rejections]]
+signal = "验证码页"
+verdict = "机器人判定"
+next = "换浏览器，不绕"
+
+[[rejections]]
+signal = "价格与摘要不符"
+verdict = "实时价变动"
+next = "以页面回读为准，标注时点"
+
+[[rejections]]
+signal = "SP-API 未授权"
+verdict = "草稿态"
+next = "等卖家授权，不爬后台替代"

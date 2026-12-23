@@ -1,0 +1,53 @@
+site = "xiaohongshu"
+display_name = "Xiaohongshu / 小红书"
+aliases = ["小红书", "xiaohongshu.com"]
+host_suffixes = ["xiaohongshu.com"]
+status = "unverified"
+status_note = "源记录：无专用通道；无登录公开通道拿不到笔记数据；唯一通道=已登录浏览器本人账号可见范围。"
+
+channel_order = [
+  "发现：browser.search 索引（标题/摘要级）。",
+  "读取：已登录浏览器本人账号可见范围（由调度方委派）。",
+]
+
+commands = []
+
+compliance = ["本人账号可见范围；不批量爬、不绕签名、不盗号、不抓私域。"]
+
+carry_lines = ["小红书无专用通道，走已登录浏览器本人账号可见范围，登录墙试一次停手回报。"]
+
+notes = [
+  "现状定版：无专用技能/工具在册；强登录墙+签名风控，直抓不可靠。",
+  "配方：给笔记/主页链接→已登录浏览器打开→读可见正文/图片信息→登录墙/验证码试一次停手回报；不批量、不绕签名、不抓私域。",
+  "候选第三方工具审查结论（源记录，只读审查未装）：均需本人登录态或与指纹伪装边界冲突，已裁决不装，不标可用。",
+]
+
+[[observations]]
+date = "2026-12-22"
+result = "failed"
+detail = "moli fetch xiaohongshu.com/explore：25s readiness 超时，无内容返回。判读：JS 重渲染+登录墙，轻量渲染通道不通，不重试硬刷。"
+
+[[observations]]
+date = "2026-12-22"
+result = "no_data"
+detail = "curl_cffi impersonate=chrome 直连 explore 200/487KB，有 __INITIAL_STATE__ 但 noteId=0（未登录无笔记数据）；moli fetch 同为 JS 壳。结论：无登录公开通道拿不到笔记数据，维持已登录浏览器本人可见范围。"
+
+[[rejections]]
+signal = "登录墙"
+verdict = "硬墙"
+next = "本人账号浏览器，试一次停"
+
+[[rejections]]
+signal = "签名/风控报错"
+verdict = "接口签名校验"
+next = "不绕签名，换浏览器"
+
+[[rejections]]
+signal = "笔记不存在/已删"
+verdict = "真不存在"
+next = "停，回报"
+
+[[rejections]]
+signal = "验证码"
+verdict = "风控"
+next = "试一次停"

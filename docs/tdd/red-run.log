@@ -1,0 +1,83 @@
+# RED run recorded 2026-12-23 22:39 CST before any implementation (src/lib.rs declares no modules)
+$ cargo test
+    Updating crates.io index
+     Locking 20 packages to latest compatible versions
+      Adding toml v0.8.23 (available: v1.2.3+spec-1.1.0)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling winnow v0.7.15
+   Compiling toml_write v0.1.2
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling indexmap v2.15.0
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling toml_edit v0.22.27
+   Compiling toml v0.8.23
+   Compiling fetchtree v0.1.0 (.)
+error[E0432]: unresolved import `fetchtree::health`
+ --> tests/health.rs:1:16
+  |
+1 | use fetchtree::health::{run_health, HealthOptions, Probe};
+  |                ^^^^^^ could not find `health` in `fetchtree`
+
+error[E0432]: unresolved import `fetchtree::rejection`
+ --> tests/rejection.rs:1:16
+  |
+1 | use fetchtree::rejection::{judge_rejection, signals};
+  |                ^^^^^^^^^ could not find `rejection` in `fetchtree`
+
+error[E0432]: unresolved import `fetchtree::recipes`
+ --> tests/recipe_gate.rs:1:16
+  |
+1 | use fetchtree::recipes::{builtin_recipes, parse_recipe, Library};
+  |                ^^^^^^^ could not find `recipes` in `fetchtree`
+
+error[E0432]: unresolved import `fetchtree::gate`
+ --> tests/recipe_gate.rs:2:16
+  |
+2 | use fetchtree::gate::check_taskbook;
+  |                ^^^^ could not find `gate` in `fetchtree`
+
+error[E0432]: unresolved import `fetchtree::platforms`
+ --> tests/platforms.rs:1:16
+  |
+1 | use fetchtree::platforms::{builtin_platforms, drift_check};
+  |                ^^^^^^^^^ could not find `platforms` in `fetchtree`
+
+error[E0432]: unresolved import `fetchtree::recipes`
+ --> tests/platforms.rs:2:16
+  |
+2 | use fetchtree::recipes::builtin_recipes;
+  |                ^^^^^^^ could not find `recipes` in `fetchtree`
+
+error[E0432]: unresolved import `fetchtree::decision`
+ --> tests/decision.rs:2:16
+  |
+2 | use fetchtree::decision::{decide, Channel, DecisionRequest};
+  |                ^^^^^^^^ could not find `decision` in `fetchtree`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `fetchtree` (test "rejection") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fetchtree` (test "health") due to 1 previous error
+error[E0433]: failed to resolve: could not find `decision` in `fetchtree`
+ --> tests/decision.rs:5:42
+  |
+5 | fn d(v: serde_json::Value) -> fetchtree::decision::Decision {
+  |                                          ^^^^^^^^ could not find `decision` in `fetchtree`
+
+error: could not compile `fetchtree` (test "platforms") due to 2 previous errors
+error: could not compile `fetchtree` (test "recipe_gate") due to 2 previous errors
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `fetchtree` (test "decision") due to 2 previous errors

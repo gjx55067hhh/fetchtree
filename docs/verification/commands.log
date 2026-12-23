@@ -1,0 +1,211 @@
+# Verification recorded 2026-12-23 22:52 CST
+$ cargo fmt --check
+exit=0
+$ cargo clippy --all-targets --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+exit=0
+$ cargo test --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (target/debug/deps/fetchtree-9c4b40947948b603)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/fetchtree-1955ad06302984b6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (target/debug/deps/acceptance-ad16e4c4899d0d0d)
+
+running 7 tests
+test http_200_with_empty_body_is_not_success ... ok
+test error_statuses_are_classified ... ok
+test complete_200_is_accepted ... ok
+test live_state_from_snippet_or_cache_fails ... ok
+test missing_or_empty_fields_and_lost_qualifiers_fail ... ok
+test second_same_method_failure_requires_route_switch ... ok
+test login_page_and_captcha_and_refusal_are_classified ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adversarial.rs (target/debug/deps/adversarial-dd88b5777f6a33e8)
+
+running 16 tests
+test gate_bad_ledger_in_override_library_fails ... ok
+test gate_zero_width_and_fullwidth_tricks_do_not_pass_as_verbatim ... ok
+test dashboard_escapes_html_from_override_libraries ... ok
+test captcha_always_stops_even_with_hostile_combinations ... ok
+test dashboard_bad_output_path_errors ... ok
+test health_detects_drift_between_platform_and_recipe_sources ... ok
+test gate_cannot_be_satisfied_by_recipe_text_in_later_section_only ... ok
+test demo_outputs_are_consistent ... ok
+test accept_rejects_malformed_and_unknown_fields ... ok
+test gate_missing_file_and_bad_dirs ... ok
+test subdomain_of_x_is_not_x_unless_listed ... ok
+test ledger_edges ... ok
+test huge_pages_and_numeric_edges ... ok
+test hostile_urls_do_not_panic_or_misroute ... ok
+test recipes_commands_and_stdin_independence ... ok
+test health_probe_timeout_and_core_marking ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+     Running tests/cli.rs (target/debug/deps/cli-2f6ac3617c217f13)
+
+running 8 tests
+test version_and_help ... ok
+test decide_json_and_flags ... ok
+test self_test_passes ... ok
+test signal_and_unknown_signal ... ok
+test decide_invalid_input_exits_1 ... ok
+test health_json_and_exit_codes ... ok
+test recipes_list_show_match ... ok
+test dashboard_and_demo_generate_offline_files ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/decision.rs (target/debug/deps/decision-a53c85b41115f91c)
+
+running 12 tests
+test api_covers_defaults_to_has_api_when_absent ... ok
+test captcha_beats_everything_including_api_and_own_account ... ok
+test fallbacks_have_no_duplicates_and_are_verified ... ok
+test own_x_account_forbids_official_api_quota_spend ... ok
+test invalid_inputs_are_rejected ... ok
+test pages_boundary_20_is_not_site_crawl_21_is ... ok
+test platform_a_popup_attaches_recipe_and_stop_condition ... ok
+test platform_is_reported_from_host_without_changing_route ... ok
+test requires_login_is_accepted_and_preserved_as_source_quirk ... ok
+test unverified_channel_never_primary_and_tabstack_is_unverified ... ok
+test x_hosts_all_route_to_mirror_for_public_content ... ok
+test source_self_test_cases_reproduce_primary_channel ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/health.rs (target/debug/deps/health-a664cb63892651c7)
+
+running 4 tests
+test builtin_health_is_green_offline_and_has_no_fail ... ok
+test missing_override_library_fails_health ... ok
+test optional_probe_failure_is_warn_core_probe_failure_is_fail ... ok
+test probe_success_is_pass ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/platforms.rs (target/debug/deps/platforms-01bd5187ef55d447)
+
+running 3 tests
+test seven_platforms_parse_and_have_status_and_carry_lines ... ok
+test carry_lines_match_single_source_recipe_files ... ok
+test statuses_follow_source_evidence ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/recipe_gate.rs (target/debug/deps/recipe_gate-e60c42f3f5dd2fd9)
+
+running 11 tests
+test builtin_library_has_exactly_the_seven_source_platforms ... ok
+test missing_library_dir_is_an_error_but_check_does_not_block ... ok
+test parse_recipe_reads_site_aliases_and_carry_lines ... ok
+test green_unrelated_taskbook_passes ... ok
+test red_bad_ledger_recipe_is_reported ... ok
+test red_missing_section_fails ... ok
+test red_paraphrased_recipe_fails ... ok
+test red_registered_site_claimed_unregistered_fails ... ok
+test green_verbatim_carry_passes ... ok
+test recipe_text_outside_section_does_not_satisfy_gate ... ok
+test whitespace_differences_still_count_as_verbatim ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/rejection.rs (target/debug/deps/rejection-f7ec36a6972636c3)
+
+running 3 tests
+test table_has_13_signals_with_verified_next_and_forbidden ... ok
+test source_assertions ... ok
+test unknown_signal_is_an_error ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fetchtree
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0
+
+# Audit-fix verification (after 9f6ec07)
+cargo fmt --check -> exit 0
+cargo clippy --all-targets --locked -- -D warnings -> exit 0
+cargo test --locked -> 84 passed, 0 failed
+cargo llvm-cov --locked --summary-only -> lines 87.83% (1963/2235)
+python3 docs/tdd/differential.py <source>/channel_decision.py target/release/fetchtree -> exit 0; 57600 cases, routing_mismatches 0, decision_mismatches_including_text 0 after stripping, source_policy_citation_lines_stripped 11136
+python3 docs/tdd/differential_gate.py ... -> exit 0; 2657 task books, 0 mismatches
+headless Chrome UI check of serve: decide/gate (paste + local file)/accept/health all rendered, 0 console errors
+
+# Re-audit-fix verification (after 4b13992)
+red phase 80f6da4: cargo test --locked -> reaudit_fixes 2 passed, 12 failed (docs/tdd/reaudit-fix-red-run.log)
+cargo fmt --check -> exit 0
+cargo clippy --all-targets --locked -- -D warnings -> exit 0
+cargo test --locked -> 100 passed, 0 failed
+cargo llvm-cov --locked --summary-only -> lines 87.66% (2124/2423)
+python3 docs/tdd/differential.py <source>/channel_decision.py target/release/fetchtree -> exit 0; 57600 cases, routing_mismatches 0, decision_mismatches_including_text 0 after stripping, source_policy_citation_lines_stripped 11136; identical to committed result
+python3 docs/tdd/differential_gate.py <source>/recipe_gate.py target/release/fetchtree recipes -> exit 0; 2657 task books, 0 mismatches; identical to committed result
+fetchtree demo --out <tmp> && diff -r <tmp> docs/demo-output -> identical
+serve Host checks: evil.example 403, empty Host 403, localhost:PORT 200, [::1]:PORT 200, LOCALHOST 200; /favicon.ico 204
+headless Chrome UI check of serve via http://localhost:PORT: decide/gate (paste + local file)/accept/health all rendered, 0 console errors
+
+# Third-audit-fix verification (after 19b4269)
+red phase 8c70fe2: cargo test --locked -> help_fixes 2 passed, 7 failed (docs/tdd/third-audit-red-run.log)
+cargo fmt --check -> exit 0
+cargo clippy --all-targets --locked -- -D warnings -> exit 0
+cargo test --locked -> 109 passed, 0 failed
+cargo llvm-cov --locked --summary-only -> lines 87.87% (2159/2457)
+all 14 subcommands with --help and -h -> exit 0, own help text, no files written; serve --help exits promptly
+fetchtree demo --out <tmp> && diff -r <tmp> docs/demo-output -> identical
+python3 docs/tdd/differential.py ... -> 57600 cases, routing_mismatches 0, text mismatches 0 after stripping, 11136 citation lines stripped; identical to committed result
+python3 docs/tdd/differential_gate.py ... recipes -> 2657 task books, 0 mismatches; identical to committed result
+accept homoglyph captcha written with Cyrillic letters -> exit 2; gate task book with X<U+FF61>com -> exit 2
+
+# Fourth-audit CLI tightening (after df47095)
+red phase 5903b97: cargo test --locked -> cli_strict 3 passed, 8 failed (docs/tdd/fourth-audit-red-run.log)
+cargo fmt --check -> exit 0
+cargo clippy --all-targets --locked -- -D warnings -> exit 0
+cargo test --locked -> 120 passed, 0 failed
+cargo llvm-cov --locked --summary-only -> lines 88.95% (2271/2553)
+all 14 subcommands with --bogus, -bogus, extra, help, -help, --HELP -> exit 1 for unknown/extra, exit 0 with help for help spellings; no files written, serve never started
+fetchtree demo --out <tmp> && diff -r <tmp> docs/demo-output -> identical
+decision differential -> 57600 cases, routing_mismatches 0, text mismatches 0 after stripping, 11136 citation lines stripped; identical to committed result
+gate differential -> 2657 task books, 0 mismatches; identical to committed result
+gate task books with X<U+2024>com, X<U+2027>com, X<U+22C5>com, X<U+00B7>com, X<U+FE52>com -> exit 2 each
+
+# Fifth-audit fixes (after f88a699)
+red phase 83aa54e: cargo test --locked -> help_position 1 passed, 9 failed (docs/tdd/fifth-audit-red-run.log)
+cargo fmt --check -> exit 0
+cargo clippy --all-targets --locked -- -D warnings -> exit 0
+cargo test --locked -> 130 passed, 0 failed
+cargo llvm-cov --locked --summary-only -> lines 89.44% (2388/2670)
+gate help (file exists, failing book) -> exit 2; gate help (no such file) -> help, exit 0; decide --need help -> exit 1
+demo --out= -> exit 1, nothing written; recipes list extra -> exit 1; gate -- help (file exists) -> exit 2
+gate comScore sentence with U+00B7 -> exit 0; gate X<U+00B7>com -> exit 2
+fetchtree demo --out <tmp> && diff -r <tmp> docs/demo-output -> identical
+decision differential -> 57600 cases, routing_mismatches 0, text mismatches 0 after stripping, 11136 citation lines stripped; identical to committed result
+gate differential -> 2657 task books, 0 mismatches; identical to committed result
+
+# Sixth-review fixes (after 5c9f727)
+red phase f27da24: cargo test --locked -> decide_dashdash 2 passed, 2 failed (docs/tdd/sixth-review-red-run.log)
+cargo fmt --check -> exit 0
+cargo clippy --all-targets --locked -- -D warnings -> exit 0
+cargo test --locked -> 134 passed, 0 failed
+cargo llvm-cov --locked --summary-only -> lines 89.44% (2388/2670)
+decide -- -> exit 1
+decide --need search -- -> exit 1
+decide -- extra -> exit 1
+signals -- -> exit 0
+fetchtree demo --out <tmp> && diff -r <tmp> docs/demo-output -> identical
+decision differential -> 57600 cases, routing_mismatches 0; identical to committed result
+gate differential -> 2657 task books, 0 mismatches; identical to committed result

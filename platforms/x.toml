@@ -1,0 +1,65 @@
+site = "x"
+display_name = "X (Twitter)"
+aliases = ["x.com", "twitter.com"]
+host_suffixes = ["x.com", "twitter.com"]
+status = "verified"
+status_note = "源记录：FxEmbed trending 实测通；profile 端点对某 handle 404（端点级失败，不等于帖子通道失效）。"
+
+channel_order = [
+  "公开帖/串/回复/时间线/媒体/粉丝/趋势/搜索：x-post-reader 技能 FxEmbed 镜像，免 key 免登录。",
+  "本人喜欢/收藏/书签：免费技能或已登录浏览器（调度方委派浏览器任务，执行者不自行打开）。",
+  "官方 API（全权限技能）：只在用户当次指令的写动作/本人数据确需时用，公开内容禁用（消耗按量计费的免费额度）。",
+  "禁直抓 x.com：JS 壳+登录墙，静态直读只得空壳。",
+]
+
+commands = [
+  "x-post-reader 脚本子命令：tweet|thread|replies|timeline|media|followers|following|user|trending|search|search-users|batch",
+  "单帖：tweet <帖URL或id>；串：thread <URL>；回复：replies <URL>",
+  "时间线：timeline <handle>（不带 @）；资料：user <handle>；趋势：trending；批量：batch <id...>",
+  "输出为结构化文本/JSON，媒体帖含图片直链，引用帖展开。",
+]
+
+compliance = [
+  "本人数据只走本人账号已登录环境；写动作（发帖/喜欢/关注）须用户当次指令。",
+  "公开内容不耗官方 API 额度；不批量刷镜像端点，batch 控制批量。",
+]
+
+carry_lines = [
+  "X 公开内容禁直抓 x.com，走 x-post-reader 技能脚本 FxEmbed 通道，公开内容不用官方 API 耗额度。",
+  "X 本人喜欢/收藏/书签走免费技能/已登录浏览器通道，写动作须用户当次指令；遇手机扫码/人类验证停手回报。",
+]
+
+[[observations]]
+date = "2026-12-22"
+result = "ok"
+detail = "trending 通：返回趋势列表，约数秒。"
+
+[[observations]]
+date = "2026-12-22"
+result = "failed"
+detail = "user <handle> 失败：FxEmbed profile 端点 HTTP 404。判读：profile 端点对该 handle 不可用≠帖子通道死；换 timeline/tweet 端点或 browser.search 发现，不回退官方 API。"
+
+[[observations]]
+date = "2026-12-12"
+result = "no_endpoint"
+detail = "历史：FxEmbed 无 likes 列表端点（likes 当时只能浏览器枚举，遇扫码停）。"
+
+[[rejections]]
+signal = "FxEmbed 404"
+verdict = "该端点/对象不存在或镜像未收录"
+next = "换子命令端点→browser.search 发现→已登录浏览器"
+
+[[rejections]]
+signal = "FxEmbed 5xx/超时"
+verdict = "镜像服务抖动"
+next = "重试一次→换时段→浏览器"
+
+[[rejections]]
+signal = "扫码/人类验证"
+verdict = "登录墙硬停"
+next = "停手回报，不代扫"
+
+[[rejections]]
+signal = "search 返回空"
+verdict = "镜像搜索覆盖有限（help 明示 may be empty）"
+next = "换 browser.search/平台搜索"

@@ -1,0 +1,141 @@
+# Red phase for sixth-review findings (FetchTree 0.1.0 @ 5c9f727)
+# date: 2026-12-24 00:31:15 CST
+# command: cargo test --locked
+# only tests/decide_dashdash.rs added; implementation unchanged
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/fetchtree-66e05c84085beaa2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/fetchtree-79013ff18950c1d4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (target/debug/deps/acceptance-b54046d92c327f3e)
+
+running 7 tests
+test http_200_with_empty_body_is_not_success ... ok
+test second_same_method_failure_requires_route_switch ... ok
+test complete_200_is_accepted ... ok
+test missing_or_empty_fields_and_lost_qualifiers_fail ... ok
+test live_state_from_snippet_or_cache_fails ... ok
+test login_page_and_captcha_and_refusal_are_classified ... ok
+test error_statuses_are_classified ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adversarial.rs (target/debug/deps/adversarial-f70cc693a3c82564)
+
+running 16 tests
+test gate_bad_ledger_in_override_library_fails ... ok
+test gate_zero_width_and_fullwidth_tricks_do_not_pass_as_verbatim ... ok
+test captcha_always_stops_even_with_hostile_combinations ... ok
+test gate_cannot_be_satisfied_by_recipe_text_in_later_section_only ... ok
+test accept_rejects_malformed_and_unknown_fields ... ok
+test gate_missing_file_and_bad_dirs ... ok
+test ledger_edges ... ok
+test huge_pages_and_numeric_edges ... ok
+test hostile_urls_do_not_panic_or_misroute ... ok
+test subdomain_of_x_is_not_x_unless_listed ... ok
+test recipes_commands_and_stdin_independence ... ok
+test dashboard_escapes_html_from_override_libraries ... ok
+test dashboard_bad_output_path_errors ... ok
+test demo_outputs_are_consistent ... ok
+test health_detects_drift_between_platform_and_recipe_sources ... ok
+test health_probe_timeout_and_core_marking ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s
+
+     Running tests/audit_fixes.rs (target/debug/deps/audit_fixes-5eccc693af0372b0)
+
+running 20 tests
+test loaded_dir_matching_is_case_insensitive ... ok
+test embedded_workbench_page_has_closed_script_and_no_external_assets ... ok
+test demo_output_pointers_resolve ... ok
+test every_decision_recipe_pointer_resolves_to_a_shipped_heading ... ok
+test gate_aliases_are_case_insensitive ... ok
+test obfuscated_captcha_markers_are_detected ... ok
+test obfuscated_login_and_refusal_markers_are_detected ... ok
+test serve_rejects_bad_bind_addresses_and_busy_ports ... ok
+test gate_cli_uppercase_alias_exits_2 ... ok
+test misspelled_need_is_rejected ... ok
+test serve_refuses_non_loopback_bind ... ok
+test live_state_source_kind_is_normalised_and_validated ... ok
+test zero_width_inside_required_field_value_is_empty ... ok
+test zero_width_only_body_is_empty ... ok
+test workbench_rejects_malformed_http_requests ... ok
+test invalid_utf8_arguments_exit_1_without_panic ... ok
+test workbench_serves_interactive_offline_ui ... ok
+test workbench_handles_concurrent_requests_and_oversize_bodies ... ok
+test router_serves_page_meta_and_apis ... ok
+test workbench_api_matches_library_results ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/cli.rs (target/debug/deps/cli-2f816a7a4c6cb143)
+
+running 8 tests
+test self_test_passes ... ok
+test signal_and_unknown_signal ... ok
+test decide_json_and_flags ... ok
+test version_and_help ... ok
+test decide_invalid_input_exits_1 ... ok
+test recipes_list_show_match ... ok
+test health_json_and_exit_codes ... ok
+test dashboard_and_demo_generate_offline_files ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/cli_strict.rs (target/debug/deps/cli_strict-fd329502bc5a1d30)
+
+running 11 tests
+test gate_dot_lookalikes_do_not_flag_unrelated_text ... ok
+test gate_treats_dot_lookalikes_as_dot_in_aliases ... ok
+test demo_rejects_unexpected_positional_arguments_without_writing ... ok
+test demo_rejects_unknown_options_without_writing ... ok
+test top_level_help_lists_needs ... ok
+test demo_documented_options_still_work ... ok
+test commands_without_positionals_reject_unexpected_arguments ... ok
+test documented_invocations_keep_working ... ok
+test bare_help_and_dash_help_print_subcommand_help_without_side_effects ... ok
+test every_subcommand_rejects_unknown_options_without_side_effects ... ok
+test help_case_variants_are_help_or_rejected_never_a_silent_run ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests/decide_dashdash.rs (target/debug/deps/decide_dashdash-6f1e606250f97523)
+
+running 4 tests
+test docs_explain_gate_help_missing_file_case ... FAILED
+test decide_double_dash_before_extra_argument_still_exit_1 ... ok
+test decide_lone_double_dash_is_unknown_option_exit_1 ... FAILED
+test other_commands_still_accept_double_dash_as_end_of_options ... ok
+
+failures:
+
+---- docs_explain_gate_help_missing_file_case stdout ----
+
+thread 'docs_explain_gate_help_missing_file_case' panicked at tests/decide_dashdash.rs:50:9:
+README.md does not explain the missing-file case for gate help
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- decide_lone_double_dash_is_unknown_option_exit_1 stdout ----
+
+thread 'decide_lone_double_dash_is_unknown_option_exit_1' panicked at tests/decide_dashdash.rs:26:9:
+assertion `left == right` failed: ["decide", "--"]: stdout "{\n  \"need\": \"single_page\",\n  \"host\": null,\n  \"platform\": null,\n  \"primary\": \"browser_search_open\",\n  \"fallbacks\": [\n    \"http_direct\",\n    \"firecrawl_keyless\"\n  ],\n  \"recipes\": [],\n  \"stop_conditions\": [\n    \"遇验证码/登录墙/风控：试一次即停回报，不反复触发烧信誉（IP/指纹/账号复利账）\",\n    \"不退出登录、不清 cookie/会话、不切账号、不代填/索取/记录密码验证码、不走账号恢复\",\n    \"同法失败第 2 次换路（层→通道→环境→人工），不许同法无限重试\",\n    \"抓取结果须回读核验（正文非空/字段齐/与一手源对得上）才算成，HTTP 200 不算成\"\n  ],\n  \"rationale\": [\n    \"单页静态正文先 browser.open 文本抓取，失败再直连/Firecrawl\"\n  ],\n  \"forbidden\": [],\n  \"channel_desc\": \"browser.search 发现 + browser.open 取正文（文本抓取，不开用户浏览器）\"\n}\n" stderr ""
+  left: Some(0)
+ right: Some(1)
+
+
+failures:
+    decide_lone_double_dash_is_unknown_option_exit_1
+    docs_explain_gate_help_missing_file_case
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--test decide_dashdash`
+exit=101

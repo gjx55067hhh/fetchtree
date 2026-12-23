@@ -1,0 +1,608 @@
+{
+  "health": {
+    "counts": {
+      "FAIL": 0,
+      "PASS": 9,
+      "WARN": 0
+    },
+    "items": [
+      {
+        "core": true,
+        "detail": "7 站配方，来源 builtin",
+        "status": "PASS",
+        "tool": "recipe_library"
+      },
+      {
+        "core": true,
+        "detail": "7 个平台文件解析通过",
+        "status": "PASS",
+        "tool": "platform_library"
+      },
+      {
+        "core": true,
+        "detail": "平台随书行/aliases 与单源一致",
+        "status": "PASS",
+        "tool": "carry_line_drift"
+      },
+      {
+        "core": true,
+        "detail": "16/16 决策用例通过",
+        "status": "PASS",
+        "tool": "decision_self_test"
+      },
+      {
+        "core": true,
+        "detail": "13/13 信号判读有效",
+        "status": "PASS",
+        "tool": "rejection_table"
+      },
+      {
+        "core": true,
+        "detail": "未验通道不作主通道：系统网格 17280 组输入，违规 0",
+        "status": "PASS",
+        "tool": "unverified_never_primary"
+      },
+      {
+        "core": true,
+        "detail": "8/8 配方门用例通过",
+        "status": "PASS",
+        "tool": "recipe_gate_self_test"
+      },
+      {
+        "core": true,
+        "detail": "4/4 验收用例通过",
+        "status": "PASS",
+        "tool": "acceptance_self_test"
+      },
+      {
+        "core": true,
+        "detail": "7/7 在册站点的「无在册」矛盾被抓",
+        "status": "PASS",
+        "tool": "gate_live_library"
+      }
+    ],
+    "note": "WARN=未验/可选探针失败，不假绿；核心项失败才 FAIL",
+    "recipes_source": "builtin"
+  },
+  "platforms": [
+    {
+      "aliases": [
+        "亚马逊",
+        "amazon."
+      ],
+      "carry_lines": [
+        "亚马逊公开页firecrawl直读回读核价，验证码换浏览器不绕，卖家数据走SP-API不爬后台。"
+      ],
+      "channel_order": [
+        "公开商品页：firecrawl-local/Keyless scrape 直读，价格/库存回读页面核（搜索摘要不作数）。",
+        "渲染读页：moli（见实测，当前被 Amazon 明确拒绝 AI agent）。",
+        "卖家数据：SP-API 官方接口（草稿态，无卖家授权未测），不爬后台。",
+        "验证码/机器人页：换已登录浏览器人工，不绕验证码。"
+      ],
+      "commands": [
+        "firecrawl-local scrape <URL>（子命令 scrape/crawl/map/search/serve/mcp，--browser auto|never|always）",
+        "整站：firecrawl-local crawl <起始URL>；站点地图：firecrawl-local map <URL>",
+        "Keyless 云：Firecrawl v2 无 key 低限速（实测证据在位）。"
+      ],
+      "compliance": [
+        "尊重站点 Conditions of Use 明示拒绝；卖家数据只走官方 API 授权范围。"
+      ],
+      "display_name": "Amazon / 亚马逊",
+      "host_suffixes": [
+        "amazon.com"
+      ],
+      "notes": [],
+      "observations": [
+        {
+          "date": "2026-12-22",
+          "detail": "moli fetch amazon.com 商品页：返回 Amazon 明确拒绝页「Continued access by an unauthorized AI agent violates Amazon's Conditions of Use」。判读：Amazon 对 AI agent 抓取明示拒绝，moli 通道对此站停用，不换指纹绕；公开页走 firecrawl 回读核价仍须逐次验是否同拒，拒则浏览器人工。",
+          "result": "refused"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "firecrawl-local --help rc0，整站 crawl 实测通（非 Amazon 站）。",
+          "result": "ok_other_site"
+        }
+      ],
+      "rejections": [
+        {
+          "next": "停该通道，浏览器人工",
+          "signal": "AI agent 拒绝页",
+          "verdict": "站点明示拒绝自动化"
+        },
+        {
+          "next": "换浏览器，不绕",
+          "signal": "验证码页",
+          "verdict": "机器人判定"
+        },
+        {
+          "next": "以页面回读为准，标注时点",
+          "signal": "价格与摘要不符",
+          "verdict": "实时价变动"
+        },
+        {
+          "next": "等卖家授权，不爬后台替代",
+          "signal": "SP-API 未授权",
+          "verdict": "草稿态"
+        }
+      ],
+      "site": "amazon",
+      "status": "unverified",
+      "status_note": "源记录：moli 被 Amazon 明示拒绝；firecrawl 对 Amazon 公开页仍须逐次验证是否同拒，未记录 Amazon 站实测成功。"
+    },
+    {
+      "aliases": [
+        "B站",
+        "bilibili.com"
+      ],
+      "carry_lines": [
+        "B站公开走yt-dlp/公开API限速，需登录走已登录浏览器，412降速换路不硬刷。"
+      ],
+      "channel_order": [
+        "公开视频元数据/字幕/下载：yt-dlp（源记录版本 2026.11.23）。",
+        "公开 API 端点：api.bilibili.com/x/web-interface/view?bvid=<BV号> 等，守限速带 UA。",
+        "需登录内容（大会员/收藏/稍后看）：已登录浏览器本人账号。",
+        "JS 渲染读页：moli/firecrawl（见实测，B站页 moli 超时）。"
+      ],
+      "commands": [
+        "元数据不下载：yt-dlp --no-download --print \"%(id)s %(title)s %(duration)s\" <URL>",
+        "字幕：yt-dlp --write-subs --write-auto-subs --sub-langs \"zh.*,en.*\" --skip-download <URL>",
+        "分P：URL 带 ?p=N 或 --playlist-items N；限速：--sleep-requests 2 --limit-rate 2M"
+      ],
+      "compliance": [
+        "公开内容限速抓；大会员内容只本人账号正常观看范围，不破解付费。"
+      ],
+      "display_name": "Bilibili / B站",
+      "host_suffixes": [
+        "bilibili.com"
+      ],
+      "notes": [],
+      "observations": [
+        {
+          "date": "2026-12-22",
+          "detail": "yt-dlp 抓 BV1GJ411x7h7：HTTP 412 Precondition Failed（风控拦截，非视频不存在）。",
+          "result": "failed"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "curl 直连 api.bilibili.com view 端点：返回 HTML 风控页而非 JSON（出口 IP 信誉/指纹被判）。",
+          "result": "failed"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "moli fetch 视频页：fetch readiness 25s 超时。判读：本机出口当前被 B站风控面拦截，三路皆败是环境信号不是配方错；换已登录浏览器（真实指纹+登录态）或另一出口重试，不硬刷接口、不伪造指纹绕风控。",
+          "result": "failed"
+        }
+      ],
+      "rejections": [
+        {
+          "next": "降速→已登录浏览器→换出口，不硬刷",
+          "signal": "412",
+          "verdict": "风控预条件失败"
+        },
+        {
+          "next": "同上",
+          "signal": "API 返回 HTML",
+          "verdict": "风控页"
+        },
+        {
+          "next": "停，回报",
+          "signal": "-404/稿件不存在",
+          "verdict": "真不存在/已删"
+        },
+        {
+          "next": "本人账号浏览器，无会员不绕",
+          "signal": "大会员专享",
+          "verdict": "权限墙"
+        }
+      ],
+      "site": "bilibili",
+      "status": "unverified",
+      "status_note": "源记录：本机出口被 B站风控面拦截，yt-dlp 412、API 返回 HTML 风控页、moli 超时，三路皆败。"
+    },
+    {
+      "aliases": [
+        "<PLATFORM>",
+        "platform-a.com"
+      ],
+      "carry_lines": [
+        "<PLATFORM>登录弹窗配方：重载页面，像素程序监测弹窗出现，于其刚出现瞬间在同一坐标连点 3 次×；第二个弹窗同法一次关闭。",
+        "停表分类句：可关弹窗先按配方处置，关不掉才按登录墙停手回报。只试×与 Esc 即停手＝未按配方处置。"
+      ],
+      "channel_order": [
+        "分享链接解析/下载：platform-a-cli（下载 API 项目 + f2，venv 在位，probe 探针组）。",
+        "网页端浏览/搜索/本人数据：已登录浏览器（由调度方委派）。",
+        "公开发现：browser.search 索引回溯，不直抓 platform-a 站内接口批量。"
+      ],
+      "commands": [],
+      "compliance": [
+        "只抓公开/本人账号可见内容；不绕风控批量、不盗号、不逆向签名批量爬。"
+      ],
+      "display_name": "Platform A（源包中已脱敏的平台名）",
+      "host_suffixes": [
+        "platform-a.com"
+      ],
+      "notes": [
+        "工具现状：f2 import 通；登录态文件在位但未本轮实跑验证有效性，标在位未验，不得标可用。",
+        "登录二维码过期判读：probe 返回登录墙/空数据先疑登录态失效，重新扫码须用户本人，停手回报不代扫。",
+        "网页端配方（2026-11-30 实测）：登录弹窗关闭键不在无障碍树，像素定位：重载页面，监测弹窗出现瞬间同坐标连点 3 次×，第二个弹窗同法一次关闭。",
+        "停表分类：可关弹窗先按配方处置，关不掉才按登录墙停手回报；只试×与 Esc 即停＝未按配方处置。"
+      ],
+      "observations": [
+        {
+          "date": "2026-12-22",
+          "detail": "f2 无 fetch_search 方法（探针过时）；detail 接口 403、iteminfo 返回 encrypt_data_miss。须取消 NO_PROXY 否则 httpx 代理解析报错。定版：platform-a 公开 API 路在源环境出口不通，走已登录浏览器+分享链接；登录态文件为旧文件未验有效性。",
+          "result": "failed"
+        }
+      ],
+      "rejections": [
+        {
+          "next": "连点三次×配方",
+          "signal": "登录弹窗可关",
+          "verdict": "非登录墙"
+        },
+        {
+          "next": "停手回报用户扫码",
+          "signal": "扫码登录墙",
+          "verdict": "硬墙"
+        },
+        {
+          "next": "查登录态文件时效→浏览器通道，不绕签名",
+          "signal": "接口空数据/签名错",
+          "verdict": "登录态失效或签名风控"
+        },
+        {
+          "next": "试一次停，不绕",
+          "signal": "验证码/滑块",
+          "verdict": "风控"
+        }
+      ],
+      "site": "platform-a",
+      "status": "present_unverified",
+      "status_note": "源记录：platform-a-cli 目录与登录态文件在位，但未实跑验证有效性，不得标可用；公开 API 路在源环境出口不通。"
+    },
+    {
+      "aliases": [
+        "微信公众号",
+        "mp.weixin"
+      ],
+      "carry_lines": [
+        "微信公众号公开链接直读失败换浏览器，视频号/私域无抓取通道只人工可见范围。"
+      ],
+      "channel_order": [
+        "公众号公开文章链接：browser.open/firecrawl/moli 直读（反爬中，失败换已登录浏览器）。",
+        "视频号：无公开抓取通道，人工/已登录环境可见范围，标未验。",
+        "小程序/私域：无通道，只本人账号正常可见，不逆向协议。"
+      ],
+      "commands": [],
+      "compliance": [
+        "不盗号、不批量抓私域、不绕付费、不逆向小程序协议。"
+      ],
+      "display_name": "WeChat / 微信公众号",
+      "host_suffixes": [
+        "mp.weixin.qq.com"
+      ],
+      "notes": [
+        "通道定版：公开文章 curl_cffi 直读抽 #js_content，失败换 moli/已登录浏览器；视频号/私域仍无通道。",
+        "状态定版（2026-12-23）：视频号/小程序/私域唯一路径=已登录浏览器/人工本人可见范围，不逆向协议、不绕付费。"
+      ],
+      "observations": [
+        {
+          "date": "2026-12-22",
+          "detail": "curl -I mp.weixin.qq.com：HTTP 200（域名可达性通；文章页具体反爬须逐链接实测，本轮无样本文章未验，不标文章直读可用）。",
+          "result": "reachable_only"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "公众号公开文章 curl_cffi impersonate=chrome 直读 200，#js_content 正文 7578 字、标题/作者（#activity-name/#js_name）提取通，无验证墙。",
+          "result": "ok"
+        }
+      ],
+      "rejections": [
+        {
+          "next": "换已登录浏览器",
+          "signal": "文章页环境异常/验证",
+          "verdict": "微信反爬"
+        },
+        {
+          "next": "停，回报",
+          "signal": "文章已删/违规下架",
+          "verdict": "真不存在"
+        },
+        {
+          "next": "人工可见范围，不逆向",
+          "signal": "视频号无通道",
+          "verdict": "平台封闭"
+        },
+        {
+          "next": "不绕付费",
+          "signal": "付费阅读墙",
+          "verdict": "付费墙"
+        }
+      ],
+      "site": "wechat",
+      "status": "verified",
+      "status_note": "源记录：公众号公开文章 curl_cffi 直读 200 并抽取正文成功（2026-12-22）；视频号/小程序/私域无抓取通道，边界关闭。"
+    },
+    {
+      "aliases": [
+        "x.com",
+        "twitter.com"
+      ],
+      "carry_lines": [
+        "X 公开内容禁直抓 x.com，走 x-post-reader 技能脚本 FxEmbed 通道，公开内容不用官方 API 耗额度。",
+        "X 本人喜欢/收藏/书签走免费技能/已登录浏览器通道，写动作须用户当次指令；遇手机扫码/人类验证停手回报。"
+      ],
+      "channel_order": [
+        "公开帖/串/回复/时间线/媒体/粉丝/趋势/搜索：x-post-reader 技能 FxEmbed 镜像，免 key 免登录。",
+        "本人喜欢/收藏/书签：免费技能或已登录浏览器（调度方委派浏览器任务，执行者不自行打开）。",
+        "官方 API（全权限技能）：只在用户当次指令的写动作/本人数据确需时用，公开内容禁用（消耗按量计费的免费额度）。",
+        "禁直抓 x.com：JS 壳+登录墙，静态直读只得空壳。"
+      ],
+      "commands": [
+        "x-post-reader 脚本子命令：tweet|thread|replies|timeline|media|followers|following|user|trending|search|search-users|batch",
+        "单帖：tweet <帖URL或id>；串：thread <URL>；回复：replies <URL>",
+        "时间线：timeline <handle>（不带 @）；资料：user <handle>；趋势：trending；批量：batch <id...>",
+        "输出为结构化文本/JSON，媒体帖含图片直链，引用帖展开。"
+      ],
+      "compliance": [
+        "本人数据只走本人账号已登录环境；写动作（发帖/喜欢/关注）须用户当次指令。",
+        "公开内容不耗官方 API 额度；不批量刷镜像端点，batch 控制批量。"
+      ],
+      "display_name": "X (Twitter)",
+      "host_suffixes": [
+        "x.com",
+        "twitter.com"
+      ],
+      "notes": [],
+      "observations": [
+        {
+          "date": "2026-12-22",
+          "detail": "trending 通：返回趋势列表，约数秒。",
+          "result": "ok"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "user <handle> 失败：FxEmbed profile 端点 HTTP 404。判读：profile 端点对该 handle 不可用≠帖子通道死；换 timeline/tweet 端点或 browser.search 发现，不回退官方 API。",
+          "result": "failed"
+        },
+        {
+          "date": "2026-12-12",
+          "detail": "历史：FxEmbed 无 likes 列表端点（likes 当时只能浏览器枚举，遇扫码停）。",
+          "result": "no_endpoint"
+        }
+      ],
+      "rejections": [
+        {
+          "next": "换子命令端点→browser.search 发现→已登录浏览器",
+          "signal": "FxEmbed 404",
+          "verdict": "该端点/对象不存在或镜像未收录"
+        },
+        {
+          "next": "重试一次→换时段→浏览器",
+          "signal": "FxEmbed 5xx/超时",
+          "verdict": "镜像服务抖动"
+        },
+        {
+          "next": "停手回报，不代扫",
+          "signal": "扫码/人类验证",
+          "verdict": "登录墙硬停"
+        },
+        {
+          "next": "换 browser.search/平台搜索",
+          "signal": "search 返回空",
+          "verdict": "镜像搜索覆盖有限（help 明示 may be empty）"
+        }
+      ],
+      "site": "x",
+      "status": "verified",
+      "status_note": "源记录：FxEmbed trending 实测通；profile 端点对某 handle 404（端点级失败，不等于帖子通道失效）。"
+    },
+    {
+      "aliases": [
+        "小红书",
+        "xiaohongshu.com"
+      ],
+      "carry_lines": [
+        "小红书无专用通道，走已登录浏览器本人账号可见范围，登录墙试一次停手回报。"
+      ],
+      "channel_order": [
+        "发现：browser.search 索引（标题/摘要级）。",
+        "读取：已登录浏览器本人账号可见范围（由调度方委派）。"
+      ],
+      "commands": [],
+      "compliance": [
+        "本人账号可见范围；不批量爬、不绕签名、不盗号、不抓私域。"
+      ],
+      "display_name": "Xiaohongshu / 小红书",
+      "host_suffixes": [
+        "xiaohongshu.com"
+      ],
+      "notes": [
+        "现状定版：无专用技能/工具在册；强登录墙+签名风控，直抓不可靠。",
+        "配方：给笔记/主页链接→已登录浏览器打开→读可见正文/图片信息→登录墙/验证码试一次停手回报；不批量、不绕签名、不抓私域。",
+        "候选第三方工具审查结论（源记录，只读审查未装）：均需本人登录态或与指纹伪装边界冲突，已裁决不装，不标可用。"
+      ],
+      "observations": [
+        {
+          "date": "2026-12-22",
+          "detail": "moli fetch xiaohongshu.com/explore：25s readiness 超时，无内容返回。判读：JS 重渲染+登录墙，轻量渲染通道不通，不重试硬刷。",
+          "result": "failed"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "curl_cffi impersonate=chrome 直连 explore 200/487KB，有 __INITIAL_STATE__ 但 noteId=0（未登录无笔记数据）；moli fetch 同为 JS 壳。结论：无登录公开通道拿不到笔记数据，维持已登录浏览器本人可见范围。",
+          "result": "no_data"
+        }
+      ],
+      "rejections": [
+        {
+          "next": "本人账号浏览器，试一次停",
+          "signal": "登录墙",
+          "verdict": "硬墙"
+        },
+        {
+          "next": "不绕签名，换浏览器",
+          "signal": "签名/风控报错",
+          "verdict": "接口签名校验"
+        },
+        {
+          "next": "停，回报",
+          "signal": "笔记不存在/已删",
+          "verdict": "真不存在"
+        },
+        {
+          "next": "试一次停",
+          "signal": "验证码",
+          "verdict": "风控"
+        }
+      ],
+      "site": "xiaohongshu",
+      "status": "unverified",
+      "status_note": "源记录：无专用通道；无登录公开通道拿不到笔记数据；唯一通道=已登录浏览器本人账号可见范围。"
+    },
+    {
+      "aliases": [
+        "YouTube",
+        "youtube.com"
+      ],
+      "carry_lines": [
+        "YouTube公开走yt-dlp取字幕元数据，私密走已登录浏览器，bot判定换路不绕。"
+      ],
+      "channel_order": [
+        "公开视频元数据/字幕/下载：yt-dlp（源记录版本 2026.11.23）。",
+        "字幕优先官方字幕轨，自动字幕次之。",
+        "本人频道/私密播放列表：已登录浏览器或官方 API（额度先查额度登记）。",
+        "发现：browser.search/Parallel MCP 搜索回溯。"
+      ],
+      "commands": [
+        "元数据：yt-dlp --no-download --print \"%(id)s %(title)s %(duration)s\" <URL>",
+        "字幕：yt-dlp --write-subs --write-auto-subs --sub-langs \"zh.*,en.*\" --skip-download <URL>",
+        "格式：-F 列格式，-f \"bv*+ba/b\" 选最佳；播放列表 --playlist-items 1-10 限量。",
+        "注意：yt-dlp 警告无 JS runtime（deno）时部分格式缺失，元数据/字幕不受影响；需全格式时装 deno 或 --js-runtimes 指定。"
+      ],
+      "compliance": [
+        "公开内容正常抓取；付费/会员内容只本人账号范围，不破解。"
+      ],
+      "display_name": "YouTube",
+      "host_suffixes": [
+        "youtube.com",
+        "youtu.be"
+      ],
+      "notes": [],
+      "observations": [
+        {
+          "date": "2026-12-22",
+          "detail": "yt-dlp 抓公开视频元数据通：id/标题/时长 213s 正确返回，带 JS runtime 缺失警告（不影响元数据）。",
+          "result": "ok"
+        }
+      ],
+      "rejections": [
+        {
+          "next": "换浏览器，不伪造绕过",
+          "signal": "bot 判定/Sign in to confirm",
+          "verdict": "出口信誉判定"
+        },
+        {
+          "next": "本人账号浏览器",
+          "signal": "年龄限制",
+          "verdict": "权限墙"
+        },
+        {
+          "next": "停，回报",
+          "signal": "私密/已删",
+          "verdict": "真不可见"
+        },
+        {
+          "next": "装 deno 或接受现有格式",
+          "signal": "格式缺失警告",
+          "verdict": "无 JS runtime"
+        }
+      ],
+      "site": "youtube",
+      "status": "verified",
+      "status_note": "源记录：yt-dlp 取公开视频元数据实测通（id/标题/时长 213s 正确返回）。"
+    }
+  ],
+  "recipes": [
+    {
+      "aliases": [
+        "亚马逊",
+        "amazon."
+      ],
+      "file": "amazon.md",
+      "lines": [
+        "亚马逊公开页firecrawl直读回读核价，验证码换浏览器不绕，卖家数据走SP-API不爬后台。"
+      ],
+      "site": "amazon"
+    },
+    {
+      "aliases": [
+        "B站",
+        "bilibili.com"
+      ],
+      "file": "bilibili.md",
+      "lines": [
+        "B站公开走yt-dlp/公开API限速，需登录走已登录浏览器，412降速换路不硬刷。"
+      ],
+      "site": "bilibili"
+    },
+    {
+      "aliases": [
+        "<PLATFORM>",
+        "platform-a.com"
+      ],
+      "file": "platform-a.md",
+      "lines": [
+        "<PLATFORM>登录弹窗配方：重载页面，像素程序监测弹窗出现，于其刚出现瞬间在同一坐标连点 3 次×；第二个弹窗同法一次关闭。",
+        "停表分类句：可关弹窗先按配方处置，关不掉才按登录墙停手回报。只试×与 Esc 即停手＝未按配方处置。"
+      ],
+      "site": "platform-a"
+    },
+    {
+      "aliases": [
+        "微信公众号",
+        "mp.weixin"
+      ],
+      "file": "wechat.md",
+      "lines": [
+        "微信公众号公开链接直读失败换浏览器，视频号/私域无抓取通道只人工可见范围。"
+      ],
+      "site": "wechat"
+    },
+    {
+      "aliases": [
+        "x.com",
+        "twitter.com"
+      ],
+      "file": "x.md",
+      "lines": [
+        "X 公开内容禁直抓 x.com，走 x-post-reader 技能脚本 FxEmbed 通道，公开内容不用官方 API 耗额度。",
+        "X 本人喜欢/收藏/书签走免费技能/已登录浏览器通道，写动作须用户当次指令；遇手机扫码/人类验证停手回报。"
+      ],
+      "site": "x"
+    },
+    {
+      "aliases": [
+        "小红书",
+        "xiaohongshu.com"
+      ],
+      "file": "xiaohongshu.md",
+      "lines": [
+        "小红书无专用通道，走已登录浏览器本人账号可见范围，登录墙试一次停手回报。"
+      ],
+      "site": "xiaohongshu"
+    },
+    {
+      "aliases": [
+        "YouTube",
+        "youtube.com"
+      ],
+      "file": "youtube.md",
+      "lines": [
+        "YouTube公开走yt-dlp取字幕元数据，私密走已登录浏览器，bot判定换路不绕。"
+      ],
+      "site": "youtube"
+    }
+  ]
+}

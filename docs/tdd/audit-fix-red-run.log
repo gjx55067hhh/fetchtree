@@ -1,0 +1,144 @@
+# Red run: audit-fix regression tests (tests/audit_fixes.rs) against 9f6ec07, before fixes
+2026-12-23 23:03:16 CST
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/audit_fixes.rs (target/debug/deps/audit_fixes-d5008bd1bc1dbc76)
+
+running 16 tests
+test gate_aliases_are_case_insensitive ... FAILED
+test live_state_source_kind_is_normalised_and_validated ... FAILED
+test loaded_dir_matching_is_case_insensitive ... FAILED
+test misspelled_need_is_rejected ... FAILED
+test obfuscated_captcha_markers_are_detected ... FAILED
+test obfuscated_login_and_refusal_markers_are_detected ... FAILED
+test every_decision_recipe_pointer_resolves_to_a_shipped_heading ... FAILED
+test demo_output_pointers_resolve ... FAILED
+test invalid_utf8_arguments_exit_1_without_panic ... FAILED
+test gate_cli_uppercase_alias_exits_2 ... FAILED
+test workbench_serves_interactive_offline_ui ... FAILED
+test serve_refuses_non_loopback_bind ... ok
+test zero_width_inside_required_field_value_is_empty ... FAILED
+test zero_width_only_body_is_empty ... FAILED
+test workbench_handles_concurrent_requests_and_oversize_bodies ... FAILED
+test workbench_api_matches_library_results ... FAILED
+
+failures:
+
+---- gate_aliases_are_case_insensitive stdout ----
+
+thread 'gate_aliases_are_case_insensitive' panicked at tests/audit_fixes.rs:55:9:
+# 任务书
+## 目标
+抓取 X.COM 上的公开帖子
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- live_state_source_kind_is_normalised_and_validated stdout ----
+
+thread 'live_state_source_kind_is_normalised_and_validated' panicked at tests/audit_fixes.rs:123:9:
+"Cache" -> []
+
+---- loaded_dir_matching_is_case_insensitive stdout ----
+
+thread 'loaded_dir_matching_is_case_insensitive' panicked at tests/audit_fixes.rs:83:5:
+assertion failed: !lib.matching("see TWITTER.COM").is_empty()
+
+---- misspelled_need_is_rejected stdout ----
+
+thread 'misspelled_need_is_rejected' panicked at tests/audit_fixes.rs:139:9:
+"live-state" -> []
+
+---- obfuscated_captcha_markers_are_detected stdout ----
+
+thread 'obfuscated_captcha_markers_are_detected' panicked at tests/audit_fixes.rs:107:9:
+"Please solve the cap\u{200b}tcha to continue. Some text." -> []
+
+---- obfuscated_login_and_refusal_markers_are_detected stdout ----
+
+thread 'obfuscated_login_and_refusal_markers_are_detected' panicked at tests/audit_fixes.rs:114:5:
+[]
+
+---- every_decision_recipe_pointer_resolves_to_a_shipped_heading stdout ----
+
+thread 'every_decision_recipe_pointer_resolves_to_a_shipped_heading' panicked at tests/audit_fixes.rs:191:9:
+broken pointer recipes.md#发现与一手回溯
+
+---- demo_output_pointers_resolve stdout ----
+
+thread 'demo_output_pointers_resolve' panicked at tests/audit_fixes.rs:202:5:
+demo output still has recipes.md pointers
+
+---- invalid_utf8_arguments_exit_1_without_panic stdout ----
+
+thread 'invalid_utf8_arguments_exit_1_without_panic' panicked at tests/audit_fixes.rs:40:9:
+assertion `left == right` failed: args ["decide", "--need", "\xFF"]: stderr 
+thread 'main' panicked at library/std/src/env.rs:871:51:
+called `Result::unwrap()` on an `Err` value: "\xFF"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  left: 101
+ right: 1
+
+---- gate_cli_uppercase_alias_exits_2 stdout ----
+
+thread 'gate_cli_uppercase_alias_exits_2' panicked at tests/audit_fixes.rs:76:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
+
+---- workbench_serves_interactive_offline_ui stdout ----
+
+thread 'workbench_serves_interactive_offline_ui' panicked at tests/audit_fixes.rs:224:5:
+server banner: ""
+
+---- zero_width_inside_required_field_value_is_empty stdout ----
+
+thread 'zero_width_inside_required_field_value_is_empty' panicked at tests/audit_fixes.rs:148:5:
+assertion failed: has(&a, "fields_missing")
+
+---- zero_width_only_body_is_empty stdout ----
+
+thread 'zero_width_only_body_is_empty' panicked at tests/audit_fixes.rs:91:9:
+"\u{200b}" -> []
+
+---- workbench_handles_concurrent_requests_and_oversize_bodies stdout ----
+
+thread 'workbench_handles_concurrent_requests_and_oversize_bodies' panicked at tests/audit_fixes.rs:224:5:
+server banner: ""
+
+---- workbench_api_matches_library_results stdout ----
+
+thread 'workbench_api_matches_library_results' panicked at tests/audit_fixes.rs:224:5:
+server banner: ""
+
+
+failures:
+    demo_output_pointers_resolve
+    every_decision_recipe_pointer_resolves_to_a_shipped_heading
+    gate_aliases_are_case_insensitive
+    gate_cli_uppercase_alias_exits_2
+    invalid_utf8_arguments_exit_1_without_panic
+    live_state_source_kind_is_normalised_and_validated
+    loaded_dir_matching_is_case_insensitive
+    misspelled_need_is_rejected
+    obfuscated_captcha_markers_are_detected
+    obfuscated_login_and_refusal_markers_are_detected
+    workbench_api_matches_library_results
+    workbench_handles_concurrent_requests_and_oversize_bodies
+    workbench_serves_interactive_offline_ui
+    zero_width_inside_required_field_value_is_empty
+    zero_width_only_body_is_empty
+
+test result: FAILED. 1 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test audit_fixes`
+
+# Differential re-run with the committed (buggy) mapping
+{
+ "decision_cases": 57600,
+ "decision_mismatches_including_text": 11136,
+ "routing_mismatches": 0,
+ "rejection_signals": 13,
+ "rejection_field_mismatches": 2,
+ "mismatch_fields": {
+  "forbidden": 11136
+exit=0

@@ -1,0 +1,49 @@
+site = "youtube"
+display_name = "YouTube"
+aliases = ["YouTube", "youtube.com"]
+host_suffixes = ["youtube.com", "youtu.be"]
+status = "verified"
+status_note = "源记录：yt-dlp 取公开视频元数据实测通（id/标题/时长 213s 正确返回）。"
+
+channel_order = [
+  "公开视频元数据/字幕/下载：yt-dlp（源记录版本 2026.11.23）。",
+  "字幕优先官方字幕轨，自动字幕次之。",
+  "本人频道/私密播放列表：已登录浏览器或官方 API（额度先查额度登记）。",
+  "发现：browser.search/Parallel MCP 搜索回溯。",
+]
+
+commands = [
+  "元数据：yt-dlp --no-download --print \"%(id)s %(title)s %(duration)s\" <URL>",
+  "字幕：yt-dlp --write-subs --write-auto-subs --sub-langs \"zh.*,en.*\" --skip-download <URL>",
+  "格式：-F 列格式，-f \"bv*+ba/b\" 选最佳；播放列表 --playlist-items 1-10 限量。",
+  "注意：yt-dlp 警告无 JS runtime（deno）时部分格式缺失，元数据/字幕不受影响；需全格式时装 deno 或 --js-runtimes 指定。",
+]
+
+compliance = ["公开内容正常抓取；付费/会员内容只本人账号范围，不破解。"]
+
+carry_lines = ["YouTube公开走yt-dlp取字幕元数据，私密走已登录浏览器，bot判定换路不绕。"]
+
+[[observations]]
+date = "2026-12-22"
+result = "ok"
+detail = "yt-dlp 抓公开视频元数据通：id/标题/时长 213s 正确返回，带 JS runtime 缺失警告（不影响元数据）。"
+
+[[rejections]]
+signal = "bot 判定/Sign in to confirm"
+verdict = "出口信誉判定"
+next = "换浏览器，不伪造绕过"
+
+[[rejections]]
+signal = "年龄限制"
+verdict = "权限墙"
+next = "本人账号浏览器"
+
+[[rejections]]
+signal = "私密/已删"
+verdict = "真不可见"
+next = "停，回报"
+
+[[rejections]]
+signal = "格式缺失警告"
+verdict = "无 JS runtime"
+next = "装 deno 或接受现有格式"

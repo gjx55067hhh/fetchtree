@@ -1,0 +1,249 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling fetchtree v0.1.0 (.)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.38s
+     Running unittests src/lib.rs (target/llvm-cov-target/debug/deps/fetchtree-09dfa17a32f8355c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/llvm-cov-target/debug/deps/fetchtree-6082e3a47c83ac37)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (target/llvm-cov-target/debug/deps/acceptance-cb290ca0fe07f502)
+
+running 7 tests
+test http_200_with_empty_body_is_not_success ... ok
+test second_same_method_failure_requires_route_switch ... ok
+test complete_200_is_accepted ... ok
+test missing_or_empty_fields_and_lost_qualifiers_fail ... ok
+test login_page_and_captcha_and_refusal_are_classified ... ok
+test live_state_from_snippet_or_cache_fails ... ok
+test error_statuses_are_classified ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adversarial.rs (target/llvm-cov-target/debug/deps/adversarial-dd180947b1894211)
+
+running 16 tests
+test gate_bad_ledger_in_override_library_fails ... ok
+test gate_zero_width_and_fullwidth_tricks_do_not_pass_as_verbatim ... ok
+test gate_cannot_be_satisfied_by_recipe_text_in_later_section_only ... ok
+test accept_rejects_malformed_and_unknown_fields ... ok
+test gate_missing_file_and_bad_dirs ... ok
+test captcha_always_stops_even_with_hostile_combinations ... ok
+test ledger_edges ... ok
+test huge_pages_and_numeric_edges ... ok
+test hostile_urls_do_not_panic_or_misroute ... ok
+test subdomain_of_x_is_not_x_unless_listed ... ok
+test dashboard_escapes_html_from_override_libraries ... ok
+test dashboard_bad_output_path_errors ... ok
+test demo_outputs_are_consistent ... ok
+test recipes_commands_and_stdin_independence ... ok
+test health_detects_drift_between_platform_and_recipe_sources ... ok
+test health_probe_timeout_and_core_marking ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.15s
+
+     Running tests/audit_fixes.rs (target/llvm-cov-target/debug/deps/audit_fixes-9b9a68205e681d89)
+
+running 20 tests
+test loaded_dir_matching_is_case_insensitive ... ok
+test embedded_workbench_page_has_closed_script_and_no_external_assets ... ok
+test demo_output_pointers_resolve ... ok
+test gate_aliases_are_case_insensitive ... ok
+test every_decision_recipe_pointer_resolves_to_a_shipped_heading ... ok
+test gate_cli_uppercase_alias_exits_2 ... ok
+test serve_rejects_bad_bind_addresses_and_busy_ports ... ok
+test obfuscated_login_and_refusal_markers_are_detected ... ok
+test obfuscated_captcha_markers_are_detected ... ok
+test misspelled_need_is_rejected ... ok
+test live_state_source_kind_is_normalised_and_validated ... ok
+test serve_refuses_non_loopback_bind ... ok
+test zero_width_inside_required_field_value_is_empty ... ok
+test zero_width_only_body_is_empty ... ok
+test workbench_rejects_malformed_http_requests ... ok
+test invalid_utf8_arguments_exit_1_without_panic ... ok
+test workbench_serves_interactive_offline_ui ... ok
+test workbench_handles_concurrent_requests_and_oversize_bodies ... ok
+test router_serves_page_meta_and_apis ... ok
+test workbench_api_matches_library_results ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/cli.rs (target/llvm-cov-target/debug/deps/cli-6b92838f25fb3302)
+
+running 8 tests
+test self_test_passes ... ok
+test decide_json_and_flags ... ok
+test version_and_help ... ok
+test signal_and_unknown_signal ... ok
+test decide_invalid_input_exits_1 ... ok
+test recipes_list_show_match ... ok
+test health_json_and_exit_codes ... ok
+test dashboard_and_demo_generate_offline_files ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/cli_strict.rs (target/llvm-cov-target/debug/deps/cli_strict-7fef4555f0fe4d7d)
+
+running 11 tests
+test gate_dot_lookalikes_do_not_flag_unrelated_text ... ok
+test gate_treats_dot_lookalikes_as_dot_in_aliases ... ok
+test demo_rejects_unexpected_positional_arguments_without_writing ... ok
+test demo_rejects_unknown_options_without_writing ... ok
+test top_level_help_lists_needs ... ok
+test demo_documented_options_still_work ... ok
+test commands_without_positionals_reject_unexpected_arguments ... ok
+test documented_invocations_keep_working ... ok
+test bare_help_and_dash_help_print_subcommand_help_without_side_effects ... ok
+test every_subcommand_rejects_unknown_options_without_side_effects ... ok
+test help_case_variants_are_help_or_rejected_never_a_silent_run ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests/decide_dashdash.rs (target/llvm-cov-target/debug/deps/decide_dashdash-e156438570ba4ca0)
+
+running 4 tests
+test docs_explain_gate_help_missing_file_case ... ok
+test decide_double_dash_before_extra_argument_still_exit_1 ... ok
+test decide_lone_double_dash_is_unknown_option_exit_1 ... ok
+test other_commands_still_accept_double_dash_as_end_of_options ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/decision.rs (target/llvm-cov-target/debug/deps/decision-6e440624b7466659)
+
+running 12 tests
+test api_covers_defaults_to_has_api_when_absent ... ok
+test captcha_beats_everything_including_api_and_own_account ... ok
+test fallbacks_have_no_duplicates_and_are_verified ... ok
+test invalid_inputs_are_rejected ... ok
+test own_x_account_forbids_official_api_quota_spend ... ok
+test pages_boundary_20_is_not_site_crawl_21_is ... ok
+test platform_a_popup_attaches_recipe_and_stop_condition ... ok
+test platform_is_reported_from_host_without_changing_route ... ok
+test requires_login_is_accepted_and_preserved_as_source_quirk ... ok
+test unverified_channel_never_primary_and_tabstack_is_unverified ... ok
+test source_self_test_cases_reproduce_primary_channel ... ok
+test x_hosts_all_route_to_mirror_for_public_content ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/health.rs (target/llvm-cov-target/debug/deps/health-f41052ede71a5857)
+
+running 4 tests
+test missing_override_library_fails_health ... ok
+test builtin_health_is_green_offline_and_has_no_fail ... ok
+test probe_success_is_pass ... ok
+test optional_probe_failure_is_warn_core_probe_failure_is_fail ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/help_fixes.rs (target/llvm-cov-target/debug/deps/help_fixes-27a49b796d089758)
+
+running 9 tests
+test ordinary_cyrillic_text_is_still_accepted ... ok
+test cyrillic_te_homoglyph_captcha_is_rejected ... ok
+test gate_treats_halfwidth_ideographic_stop_as_dot ... ok
+test serve_help_exits_promptly_without_binding ... ok
+test top_level_help_still_works ... ok
+test subcommand_help_texts_are_distinct_and_english ... ok
+test every_subcommand_short_help_prints_help_and_has_no_side_effects ... ok
+test every_subcommand_long_help_prints_help_and_has_no_side_effects ... ok
+test help_after_other_flags_or_arguments_still_prints_help ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/help_position.rs (target/llvm-cov-target/debug/deps/help_position-ef2b99f985397a0e)
+
+running 10 tests
+test middle_dot_in_longer_word_is_not_a_site_dot ... ok
+test accept_file_named_help_is_read_not_treated_as_help ... ok
+test ledger_file_named_help_is_read_not_treated_as_help ... ok
+test gate_file_named_help_is_checked_not_treated_as_help ... ok
+test dashed_help_spellings_remain_help_everywhere ... ok
+test empty_out_value_is_rejected_without_writing ... ok
+test double_dash_ends_option_parsing ... ok
+test recipes_rejects_extra_positional_arguments ... ok
+test option_value_named_help_is_a_value ... ok
+test bare_help_stays_a_help_request_where_no_positional_is_taken ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running tests/platforms.rs (target/llvm-cov-target/debug/deps/platforms-6c59fd0255a8c393)
+
+running 3 tests
+test seven_platforms_parse_and_have_status_and_carry_lines ... ok
+test statuses_follow_source_evidence ... ok
+test carry_lines_match_single_source_recipe_files ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/reaudit_fixes.rs (target/llvm-cov-target/debug/deps/reaudit_fixes-05dd3db5d9653fe8)
+
+running 16 tests
+test acceptance_folds_cyrillic_homoglyphs ... ok
+test acceptance_detects_letter_spaced_captcha ... ok
+test docs_state_parity_qualification_next_to_chart ... ok
+test api_covers_cli_json_default_is_documented ... ok
+test host_allowed_accepts_loopback_names_only ... ok
+test parity_chart_generator_states_citation_stripping_qualification ... ok
+test acceptance_drops_more_invisible_characters ... ok
+test router_favicon_is_204_and_entity_decoder_is_conservative ... ok
+test acceptance_decodes_html_entities_before_matching ... ok
+test acceptance_detects_additional_challenge_and_login_phrases ... ok
+test acceptance_normalisation_keeps_ordinary_pages_accepted ... ok
+test serve_favicon_returns_204 ... ok
+test gate_treats_ideographic_full_stop_as_dot_in_aliases ... ok
+test serve_accepts_only_loopback_host_headers ... ok
+test committed_demo_output_matches_binary_output ... ok
+test demo_generation_is_deterministic ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/recipe_gate.rs (target/llvm-cov-target/debug/deps/recipe_gate-b380c4afeb4e7487)
+
+running 11 tests
+test missing_library_dir_is_an_error_but_check_does_not_block ... ok
+test builtin_library_has_exactly_the_seven_source_platforms ... ok
+test parse_recipe_reads_site_aliases_and_carry_lines ... ok
+test green_unrelated_taskbook_passes ... ok
+test green_verbatim_carry_passes ... ok
+test red_paraphrased_recipe_fails ... ok
+test red_missing_section_fails ... ok
+test red_bad_ledger_recipe_is_reported ... ok
+test recipe_text_outside_section_does_not_satisfy_gate ... ok
+test red_registered_site_claimed_unregistered_fails ... ok
+test whitespace_differences_still_count_as_verbatim ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/rejection.rs (target/llvm-cov-target/debug/deps/rejection-2271c25612fe0e32)
+
+running 3 tests
+test source_assertions ... ok
+test unknown_signal_is_an_error ... ok
+test table_has_13_signals_with_verified_next_and_forbidden ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+acceptance.rs                     258                49    81.01%          18                 0   100.00%         270                23    91.48%           0                 0         -
+dashboard.rs                       92                14    84.78%          11                 3    72.73%         169                 7    95.86%           0                 0         -
+decision.rs                       114                 2    98.25%          13                 1    92.31%         291                14    95.19%           0                 0         -
+gate.rs                            60                 2    96.67%           7                 1    85.71%          86                 2    97.67%           0                 0         -
+health.rs                         116                 8    93.10%          18                 2    88.89%         250                10    96.00%           0                 0         -
+ledger.rs                          24                 0   100.00%           2                 0   100.00%          44                 0   100.00%           0                 0         -
+main.rs                           753                83    88.98%          88                14    84.09%         870                69    92.07%           0                 0         -
+platforms.rs                       81                11    86.42%          17                 2    88.24%          97                15    84.54%           0                 0         -
+recipes.rs                         69                 3    95.65%          16                 0   100.00%         126                 5    96.03%           0                 0         -
+rejection.rs                       17                 1    94.12%           6                 0   100.00%          26                 1    96.15%           0                 0         -
+selftest.rs                        36                 0   100.00%          17                 0   100.00%         201                 0   100.00%           0                 0         -
+workbench.rs                      205               108    47.32%          27                13    51.85%         240               136    43.33%           0                 0         -
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                            1825               281    84.60%         240                36    85.00%        2670               282    89.44%           0                 0         -

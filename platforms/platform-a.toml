@@ -1,0 +1,53 @@
+site = "platform-a"
+display_name = "Platform A（源包中已脱敏的平台名）"
+aliases = ["<PLATFORM>", "platform-a.com"]
+host_suffixes = ["platform-a.com"]
+status = "present_unverified"
+status_note = "源记录：platform-a-cli 目录与登录态文件在位，但未实跑验证有效性，不得标可用；公开 API 路在源环境出口不通。"
+
+channel_order = [
+  "分享链接解析/下载：platform-a-cli（下载 API 项目 + f2，venv 在位，probe 探针组）。",
+  "网页端浏览/搜索/本人数据：已登录浏览器（由调度方委派）。",
+  "公开发现：browser.search 索引回溯，不直抓 platform-a 站内接口批量。",
+]
+
+commands = []
+
+compliance = ["只抓公开/本人账号可见内容；不绕风控批量、不盗号、不逆向签名批量爬。"]
+
+carry_lines = [
+  "<PLATFORM>登录弹窗配方：重载页面，像素程序监测弹窗出现，于其刚出现瞬间在同一坐标连点 3 次×；第二个弹窗同法一次关闭。",
+  "停表分类句：可关弹窗先按配方处置，关不掉才按登录墙停手回报。只试×与 Esc 即停手＝未按配方处置。",
+]
+
+notes = [
+  "工具现状：f2 import 通；登录态文件在位但未本轮实跑验证有效性，标在位未验，不得标可用。",
+  "登录二维码过期判读：probe 返回登录墙/空数据先疑登录态失效，重新扫码须用户本人，停手回报不代扫。",
+  "网页端配方（2026-11-30 实测）：登录弹窗关闭键不在无障碍树，像素定位：重载页面，监测弹窗出现瞬间同坐标连点 3 次×，第二个弹窗同法一次关闭。",
+  "停表分类：可关弹窗先按配方处置，关不掉才按登录墙停手回报；只试×与 Esc 即停＝未按配方处置。",
+]
+
+[[observations]]
+date = "2026-12-22"
+result = "failed"
+detail = "f2 无 fetch_search 方法（探针过时）；detail 接口 403、iteminfo 返回 encrypt_data_miss。须取消 NO_PROXY 否则 httpx 代理解析报错。定版：platform-a 公开 API 路在源环境出口不通，走已登录浏览器+分享链接；登录态文件为旧文件未验有效性。"
+
+[[rejections]]
+signal = "登录弹窗可关"
+verdict = "非登录墙"
+next = "连点三次×配方"
+
+[[rejections]]
+signal = "扫码登录墙"
+verdict = "硬墙"
+next = "停手回报用户扫码"
+
+[[rejections]]
+signal = "接口空数据/签名错"
+verdict = "登录态失效或签名风控"
+next = "查登录态文件时效→浏览器通道，不绕签名"
+
+[[rejections]]
+signal = "验证码/滑块"
+verdict = "风控"
+next = "试一次停，不绕"
