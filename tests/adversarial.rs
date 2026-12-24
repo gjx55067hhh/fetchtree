@@ -306,7 +306,11 @@ fn recipes_commands_and_stdin_independence() {
         .stdout(Stdio::piped())
         .spawn()
         .unwrap();
-    child.stdin.take().unwrap().write_all(b"ignored").unwrap();
+    // signals does not read stdin and may exit before this write lands, which
+    // surfaces as BrokenPipe; that is fine for this independence check.
+    if let Err(e) = child.stdin.take().unwrap().write_all(b"ignored") {
+        assert_eq!(e.kind(), std::io::ErrorKind::BrokenPipe, "{e}");
+    }
     let o = child.wait_with_output().unwrap();
     assert_eq!(code(&o), 0);
     assert_eq!(code(&ft(&["channels"])), 0);
