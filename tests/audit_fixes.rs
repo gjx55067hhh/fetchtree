@@ -312,7 +312,28 @@ fn http(addr: &str, method: &str, path: &str, body: &str) -> (u16, String, Strin
     s.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
     let _ = write!(s, "{method} {path} HTTP/1.1\r\nHost: {addr}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
     let mut buf = Vec::new();
-    s.read_to_end(&mut buf).unwrap();
+    // The server may close the connection right after answering (e.g. 413 for an
+    // oversized body) while the client is still sending, which surfaces as a
+    // reset/abort on some platforms. Keep whatever response bytes arrived and
+    // let the caller's status assertion decide.
+    let mut chunk = [0u8; 16 * 1024];
+    loop {
+        match s.read(&mut chunk) {
+            Ok(0) => break,
+            Ok(n) => buf.extend_from_slice(&chunk[..n]),
+            Err(e)
+                if matches!(
+                    e.kind(),
+                    std::io::ErrorKind::ConnectionReset
+                        | std::io::ErrorKind::ConnectionAborted
+                        | std::io::ErrorKind::BrokenPipe
+                ) =>
+            {
+                break
+            }
+            Err(e) => panic!("read response failed: {e}"),
+        }
+    }
     let text = String::from_utf8_lossy(&buf).to_string();
     let (head, b) = text.split_once("\r\n\r\n").unwrap_or((&text, ""));
     let status = head
