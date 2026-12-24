@@ -6,6 +6,7 @@ use fetchtree::recipes::builtin_recipes;
 use serde_json::json;
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const SUBCOMMANDS: &[&str] = &[
@@ -25,9 +26,12 @@ const SUBCOMMANDS: &[&str] = &[
     "needs",
 ];
 
+static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+
 fn tmpdir(tag: &str) -> PathBuf {
     let d = std::env::temp_dir().join(format!(
-        "fetchtree-help-{tag}-{}-{}",
+        "fetchtree-help-{tag}-{}-{}-{}",
+        TMP_SEQ.fetch_add(1, Ordering::Relaxed),
         std::process::id(),
         SystemTime::now()
             .duration_since(UNIX_EPOCH)

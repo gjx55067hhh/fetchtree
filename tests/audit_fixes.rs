@@ -459,9 +459,25 @@ fn workbench_handles_concurrent_requests_and_oversize_bodies() {
     for h in hs {
         assert_eq!(h.join().unwrap(), 200);
     }
-    let big = "x".repeat(3 * 1024 * 1024);
-    let (st, _, _) = http(&addr, "POST", "/api/gate", &big);
-    assert_eq!(st, 413);
+    // The server rejects by Content-Length before reading the body and then
+    // closes, so sending megabytes can race the close. Announce an oversized
+    // body instead and check the 413 (limit is 2 MiB).
+    let mut s = TcpStream::connect(&addr).unwrap();
+    s.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
+    let _ = write!(
+        s,
+        "POST /api/gate HTTP/1.1\r\nHost: {addr}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+        3 * 1024 * 1024
+    );
+    let mut buf = Vec::new();
+    let _ = s.read_to_end(&mut buf);
+    let text = String::from_utf8_lossy(&buf);
+    let st: u16 = text
+        .split_whitespace()
+        .nth(1)
+        .and_then(|c| c.parse().ok())
+        .unwrap_or(0);
+    assert_eq!(st, 413, "response: {text:?}");
 }
 
 #[test]
