@@ -30,7 +30,14 @@ fn tree(root: &Path) -> BTreeMap<String, Vec<u8>> {
                     .unwrap()
                     .to_string_lossy()
                     .replace('\\', "/");
-                out.insert(rel, std::fs::read(&p).unwrap());
+                let mut bytes = std::fs::read(&p).unwrap();
+                // Git may check text files out with CRLF on Windows; compare content only.
+                if let Ok(text) = std::str::from_utf8(&bytes) {
+                    if text.contains("\r\n") {
+                        bytes = text.replace("\r\n", "\n").into_bytes();
+                    }
+                }
+                out.insert(rel, bytes);
             }
         }
     }
